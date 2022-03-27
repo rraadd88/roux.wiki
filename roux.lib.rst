@@ -9,189 +9,672 @@ Submodules
 roux.lib.df module
 ==================
 
-io_df -> io_dfs -> io_files io_sys -> io_files
+For processing individual pandas DataFrames/Series
 
 roux.lib.df.agg_bools(df1, cols)
 
-   reverse pd.get_dummies
+   Bools to columns. Reverse of one-hot encoder (*get_dummies*).
 
    Parameters:
-      **df1** -- bools
+      * **df1** (*DataFrame*) -- input dataframe.
+
+      * **cols** (*list*) -- columns.
+
+   Returns:
+      output series.
+
+   Return type:
+      ds (Series)
 
 roux.lib.df.agg_by_order(x, order)
 
-   List op. TODO: convert categories to numbers and take min
+   Get first item in the order.
+
+   Parameters:
+      * **x** (*list*) -- list.
+
+      * **order** (*list*) -- desired order of the items.
+
+   Returns:
+      first item.
+
+   Return type:
+      k
+
+   -[ Notes ]-
+
+   Used for sorting strings. e.g. *damaging > other non-conserving >
+   other conserving*
 
 roux.lib.df.agg_by_order_counts(x, order)
 
-   List op. demo: df=pd.DataFrame({'a1':['a','b','c','a','b','c','d'],
+   Get the aggregated counts by order*.
+
+   Parameters:
+      * **x** (*list*) -- list.
+
+      * **order** (*list*) -- desired order of the items.
+
+   Returns:
+      output dataframe.
+
+   Return type:
+      df (DataFrame)
+
+   -[ Examples ]-
+
+   df=pd.DataFrame({'a1':['a','b','c','a','b','c','d'],
    'b1':['a1','a1','a1','b1','b1','b1','b1'],})
    df.groupby('b1').apply(lambda df : agg_by_order_counts(x=df['a1'],
 
       order=['b','c','a'], ))
 
-roux.lib.df.aggcol_by_qbins(df, colx, coly, colgroupby=None, bins=10)
-
-   get_stats_by_bins(df,colx,coly,fun,bins=4)
-
-roux.lib.df.apply_as_map(df, index, columns, values, fun, **kws)
-
-   Parameters:
-      **fun** -- map to map
-
 roux.lib.df.assert_dense(df01, subset=None, duplicates=True, na=True, message=None)
 
-roux.lib.df.boolean_to_ranges(df1, colindex, colbool, sort=True)
+   Alias of *validate_dense*.
 
-   TODOs: compare with io_sets.bools2intervals
+   -[ Notes ]-
 
-roux.lib.df.check_duplicated(df, cols=None, subset=None, out='bool')
+   to be deprecated in future releases.
 
-roux.lib.df.check_inflation(df1, cols=None)
+roux.lib.df.assert_no_dups(df, subset=None)
+
+   Assert that no duplicates
+
+roux.lib.df.assert_no_na(df, subset=None)
+
+   Assert that no missing values in columns.
+
+   Parameters:
+      * **df** (*DataFrame*) -- input dataframe.
+
+      * **subset** (*list*) -- list of columns.
+
+      * **perc** (*bool*) -- output percentages.
+
+   Returns:
+      output stats.
+
+   Return type:
+      ds (Series)
+
+roux.lib.df.check_duplicated(df, subset=None, perc=False)
+
+   Check duplicates (alias of *check_dups*)
+
+roux.lib.df.check_dups(df, subset=None, perc=False)
+
+   Check duplicates.
+
+   Parameters:
+      * **df** (*DataFrame*) -- input dataframe.
+
+      * **subset** (*list*) -- list of columns.
+
+      * **perc** (*bool*) -- output percentages.
+
+   Returns:
+      output stats.
+
+   Return type:
+      ds (Series)
+
+roux.lib.df.check_inflation(df1, subset=None)
+
+   Occurances of values in columns.
+
+   Parameters:
+      * **df** (*DataFrame*) -- input dataframe.
+
+      * **subset** (*list*) -- list of columns.
+
+   Returns:
+      output stats.
+
+   Return type:
+      ds (Series)
 
 roux.lib.df.check_intersections(df, colindex=None, colgroupby=None, plot=False, **kws_plot)
 
-   'variable', lin -> map -> groupby (ds)
+   Check intersections. Linear dataframe to is converted to a binary
+   map and then to a series using *groupby*.
 
-roux.lib.df.check_mappings(df, cols=None, out='df')
+   Parameters:
+      * **df** (*DataFrame*) -- input dataframe.
 
-   identify duplicates within columns
+      * **colindex** (*str*) -- name of the index column.
 
-roux.lib.df.check_na(df, cols=None)
+      * **colgroupby** (*str*) -- name of the groupby column.
 
-roux.lib.df.check_na_percentage(df, cols=None, how=None)
+      * **plot** (*bool*) -- plot or not.
 
-   prefer check_na
+   Returns:
+      output Series.
 
-roux.lib.df.check_nunique(df, cols=None)
+   Return type:
+      ds1 (Series)
+
+   Keyword Arguments:
+      **kws_plot** (*dict*) -- parameters provided to the plotting
+      function.
+
+roux.lib.df.check_mappings(df, subset=None, out='full')
+
+   Mapping between items in two columns.
+
+   Parameters:
+      * **df** (*DataFrame*) -- input dataframe.
+
+      * **subset** (*list*) -- list of columns.
+
+      * **out** (*str*) -- format of the output.
+
+   Returns:
+      output stats.
+
+   Return type:
+      ds (Series)
+
+roux.lib.df.check_na(df, subset=None, perc=False)
+
+   Number/percentage of missing values in columns.
+
+   Parameters:
+      * **df** (*DataFrame*) -- input dataframe.
+
+      * **subset** (*list*) -- list of columns.
+
+      * **perc** (*bool*) -- output percentages.
+
+   Returns:
+      output stats.
+
+   Return type:
+      ds (Series)
+
+roux.lib.df.check_nunique(df, subset=None, perc=False)
+
+   Number/percentage of unique values in columns.
+
+   Parameters:
+      * **df** (*DataFrame*) -- input dataframe.
+
+      * **subset** (*list*) -- list of columns.
+
+      * **perc** (*bool*) -- output percentages.
+
+   Returns:
+      output stats.
+
+   Return type:
+      ds (Series)
 
 roux.lib.df.clean(df, cols=[], drop_constants=False, drop_unnamed=True, verb=True)
 
-   Deletes temporary columns :param df: pandas dataframe
+   Deletes potentially temporary columns.
 
-roux.lib.df.clean_columns(df, **kws)
+   Steps:
+      1. Strip flanking white-spaces.
+
+      2. Lower-case letters.
+
+   Parameters:
+      * **df** (*DataFrame*) -- input dataframe.
+
+      * **drop_constants** (*bool*) -- whether to delete the columns
+        with a single unique value.
+
+      * **drop_unnamed** (*bool*) -- whether to delete the columns
+        with 'Unnamed' prefix.
+
+      * **verb** (*bool*) -- verbose.
+
+   Returns:
+      output dataframe.
+
+   Return type:
+      df (DataFrame)
+
+roux.lib.df.clean_columns(df)
+
+   Standardise columns.
+
+   Steps:
+      1. Strip flanking white-spaces.
+
+      2. Lower-case letters.
+
+   Parameters:
+      **df** (*DataFrame*) -- input dataframe.
+
+   Returns:
+      output dataframe.
+
+   Return type:
+      df (DataFrame)
 
 roux.lib.df.clean_compress(df, kws_compress={}, **kws_clean)
 
-roux.lib.df.colobj2str(df, test=False)
+   *clean* and *compress* the dataframe.
+
+   Parameters:
+      * **df** (*DataFrame*) -- input dataframe.
+
+      * **kws_compress** (*int*) -- keyword arguments for the
+        *compress* function.
+
+      * **test** (*bool*) -- verbose.
+
+   Keyword Arguments:
+      **kws_clean** (*dict*) -- parameters provided to *clean*
+      function.
+
+   Returns:
+      output dataframe.
+
+   Return type:
+      df1 (DataFrame)
+
+   See also: *clean* *compress*
 
 roux.lib.df.coltuples2str(cols, sep=' ')
 
-roux.lib.df.column_suffixes2multiindex(df, suffixes, test=False)
+   Convert list of tuples (e.g. MultiIndex) to list of strings
+
+   Parameters:
+      * **cols** (*list*) -- list of tuples.
+
+      * **sep** (*str*) -- separator within the joined tuples (' ').
+
+   Returns:
+      list of strings.
+
+   Return type:
+      cols_str (list)
 
 roux.lib.df.compress(df1, coff_categories=20, test=False)
 
-roux.lib.df.dellevelcol(df)
-
-   Deletes all the temporary columns names "level".
+   Compress the dataframe by converting columns containing
+   strings/objects to categorical.
 
    Parameters:
-      **df** -- pandas dataframe
+      * **df1** (*DataFrame*) -- input dataframe.
+
+      * **coff_categories** (*int*) -- if the number of unique values
+        are less than cutoff the it will be converted to categories.
+
+      * **test** (*bool*) -- verbose.
+
+   Returns:
+      output dataframe.
+
+   Return type:
+      df1 (DataFrame)
 
 roux.lib.df.delunnamedcol(df)
 
-   Deletes all the unnamed columns
+   Deletes the columns with "Unnamed" prefix.
 
    Parameters:
-      **df** -- pandas dataframe
+      **df** (*DataFrame*) -- input dataframe.
 
-roux.lib.df.dfmap2symmcolidx(df, test=False)
+   Returns:
+      output dataframe.
+
+   Return type:
+      df (DataFrame)
 
 roux.lib.df.dict2df(d, colkey='key', colvalue='value')
 
+   Dictionary to DataFrame.
+
+   Parameters:
+      * **d** (*dict*) -- dictionary.
+
+      * **colkey** (*str*) -- name of column containing the keys.
+
+      * **colvalue** (*str*) -- name of column containing the values.
+
+   Returns:
+      output dataframe.
+
+   Return type:
+      df (DataFrame)
+
 roux.lib.df.drop_constants(df)
+
+   Deletes columns with a single unique value.
+
+   Parameters:
+      **df** (*DataFrame*) -- input dataframe.
+
+   Returns:
+      output dataframe.
+
+   Return type:
+      df (DataFrame)
 
 roux.lib.df.drop_inflates(df1, col, cols_index, test=False)
 
-   Drop abnormally high number of duplicates
+   Deletes columns with high number of duplicates.
+
+   Parameters:
+      * **df1** (*DataFrame*) -- input dataframe.
+
+      * **col** (*str*) -- column with values.
+
+      * **cols_index** (*list*) -- index columns.
+
+      * **test** (*bool*) -- verbose.
+
+   Returns:
+      output dataframe.
+
+   Return type:
+      df1 (DataFrame)
+
+   -[ Notes ]-
+
+   Under development.
 
 roux.lib.df.drop_levelcol(df)
 
-   Deletes all the temporary columns names "level".
+   Deletes the potentially temporary columns names with "level"
+   prefix.
 
    Parameters:
-      **df** -- pandas dataframe
+      **df** (*DataFrame*) -- input dataframe.
+
+   Returns:
+      output dataframe.
+
+   Return type:
+      df (DataFrame)
 
 roux.lib.df.drop_unnamedcol(df)
 
-   Deletes all the unnamed columns
+   Deletes the columns with "Unnamed" prefix.
 
    Parameters:
-      **df** -- pandas dataframe
+      **df** (*DataFrame*) -- input dataframe.
+
+   Returns:
+      output dataframe.
+
+   Return type:
+      df (DataFrame)
 
 roux.lib.df.dropby_patterns(df1, l1, test=False)
 
-roux.lib.df.dropna_by_subset(df, colgroupby, colaggs, colval, colvar, test=False)
+   Deletes columns containing substrings i.e. patterns.
 
-roux.lib.df.fill_diagonal(df, filler=None)
+   Parameters:
+      * **df1** (*DataFrame*) -- input dataframe.
 
-roux.lib.df.fill_symmetricdf_across_diagonal(df, fill=None)
+      * **l1** (*list*) -- list of substrings.
 
-roux.lib.df.fill_symmetricdf_indices(dsubmap, vals=None)
+      * **test** (*bool*) -- verbose.
+
+   Returns:
+      output dataframe.
+
+   Return type:
+      df1 (DataFrame)
 
 roux.lib.df.filter_rows(df, d, sign='==', logic='and', drop_constants=False, test=False, verb=True)
 
-roux.lib.df.filter_rows_bydict(df, d, sign='==', logic='and', drop_constants=False, test=False, verb=True)
+   Filter rows using a dictionary.
 
-roux.lib.df.filterby_mappings(df1, cols=None, maps=['1:1'], test=False)
+   Parameters:
+      * **df** (*DataFrame*) -- input dataframe.
 
-   :cols :
+      * **d** (*dict*) -- dictionary.
+
+      * **sign** (*str*) -- condition within mappings ('==').
+
+      * **logic** (*str*) -- condition between mappings ('and').
+
+      * **drop_constants** (*bool*) -- to drop the columns with single
+        unique value (False).
+
+      * **test** (*bool*) -- testing (False).
+
+      * **verb** (*bool*) -- more verbose (True).
+
+   Returns:
+      output dataframe.
+
+   Return type:
+      df (DataFrame)
 
 roux.lib.df.flatten_columns(df, **kws)
 
+   Multi-index columns to single-level.
+
+   Parameters:
+      **df** (*DataFrame*) -- input dataframe.
+
+   Returns:
+      output dataframe.
+
+   Return type:
+      df (DataFrame)
+
+   Keyword Arguments:
+      **kws** (*dict*) -- parameters provided to *coltuples2str*
+      function.
+
 roux.lib.df.get_alt_id(s1='A--B', s2='A')
+
+   Get alternate/partner id from a paired id.
+
+   Parameters:
+      * **s1** (*str*) -- joined id.
+
+      * **s2** (*str*) -- query id.
+
+   Returns:
+      partner id.
+
+   Return type:
+      s (str)
 
 roux.lib.df.get_bools(df, cols, drop=False)
 
-roux.lib.df.get_chunks(df1, colindex, colvalue, bins=None, value='right')
-
-   based on other df
+   Columns to bools. One-hot-encoder (*get_dummies*).
 
    Parameters:
-      **colvalue** -- value within [0-100]
+      * **df** (*DataFrame*) -- input dataframe.
 
-roux.lib.df.get_colsubset2stats(dannot, colssubset=None)
+      * **cols** (*list*) -- columns to encode.
+
+      * **drop** (*bool*) -- drop the *cols* (False).
+
+   Returns:
+      output dataframe.
+
+   Return type:
+      df (DataFrame)
+
+roux.lib.df.get_chunks(df1, colindex, colvalue, bins=None, value='right')
+
+   Get chunks of a dataframe.
+
+   Parameters:
+      * **df1** (*DataFrame*) -- input dataframe.
+
+      * **colindex** (*str*) -- name of the index column.
+
+      * **colvalue** (*str*) -- name of the column containing values
+        [0-100]
+
+      * **bins** (*int*) -- number of bins.
+
+      * **value** (*str*) -- value to use as the name of the chunk
+        ('right').
+
+   Returns:
+      output series.
+
+   Return type:
+      ds (Series)
 
 roux.lib.df.get_constants(df1)
 
-roux.lib.df.get_diagonalvals(df)
+   Get the columns with a single unique value.
+
+   Parameters:
+      **df1** (*DataFrame*) -- input dataframe.
+
+   Returns:
+      list of columns.
+
+   Return type:
+      columns (list)
 
 roux.lib.df.get_group(groups, i=None, verbose=True)
 
+   Get a dataframe for a group out of the *groupby* object.
+
+   Parameters:
+      * **groups** (*object*) -- groupby object.
+
+      * **i** (*int*) -- index of the group (None).
+
+      * **verbose** (*bool*) -- verbose (True).
+
+   Returns:
+      output dataframe.
+
+   Return type:
+      df (DataFrame)
+
+   -[ Notes ]-
+
+   Useful for testing *groupby*.
+
 roux.lib.df.get_groupby_columns(df_)
 
-   ## TODOs # get colgroupby:name dict
+   Get the columns supplied to *groupby*.
 
-roux.lib.df.get_intersectionsbysubsets(df, cols_fracby2vals, cols_subset, col_ids, bins)
+   Parameters:
+      **df** (*DataFrame*) -- input dataframe.
 
-   cols_fracby: cols_subset:
+   Returns:
+      list of columns.
 
-roux.lib.df.get_mappings(df1, cols=None, keep='1:1', clean=False)
+   Return type:
+      columns (list)
 
-   validate by df1.rd.check_mappings(cols)
+roux.lib.df.get_mappings(df1, subset=None, keep='1:1', clean=False, cols=None)
+
+   Classify the mapapping between items in two columns.
+
+   Parameters:
+      * **df1** (*DataFrame*) -- input dataframe.
+
+      * **subset** (*list*) -- list of columns.
+
+      * **keep** (*str*) -- type of mapping (1:1|1:m|m:1).
+
+      * **clean** (*bool*) -- whether remove temporary columns.
+
+      * **cols** (*list*) -- alias of *subset*.
+
+   Returns:
+      output dataframe.
+
+   Return type:
+      df (DataFrame)
 
 roux.lib.df.get_name(df1, cols=None, coff=2, out=None)
 
-roux.lib.df.get_offdiagonal_values(dcorr, side='lower', take_diag=False, replace=nan)
+   Gets the name of the dataframe.
+
+   Especially useful within *groupby`+`pandarellel* context.
+
+   Parameters:
+      * **df1** (*DataFrame*) -- input dataframe.
+
+      * **cols** (*list*) -- list groupby columns.
+
+      * **coff** (*int*) -- cutoff of unique values to infer the name.
+
+      * **out** (*str*) -- format of the output (list|not).
+
+   Returns:
+      name of the dataframe.
+
+   Return type:
+      name (tuple|str|list)
 
 roux.lib.df.get_totals(ds1)
 
-   Params ds1:
-      check_intersections output
+   Get totals from the output of *check_intersections*.
+
+   Parameters:
+      **ds1** (*Series*) -- input Series.
+
+   Returns:
+      output dictionary.
+
+   Return type:
+      d (dict)
 
 roux.lib.df.groupby_filter_fast(df1, col, fun, how, coff)
 
-   TODOs: deprecate if *pandas.core.groupby.DataFrameGroupBy.filter*
-   is faster.
+   Groupby and filter fast.
+
+   Parameters:
+      * **df1** (*DataFrame*) -- input dataframe.
+
+      * **col** (*str*) -- column name.
+
+      * **fun** (*object*) -- function to filter with.
+
+      * **how** (*str*) -- greater or less than *coff* (>|<).
+
+      * **coff** (*float*) -- cut-off.
+
+   Returns:
+      output dataframe.
+
+   Return type:
+      df1 (DataFrame)
 
 roux.lib.df.groupby_sort_values(df, col_groupby, col_sortby, subset=None, col_subset=None, func='mean', ascending=True)
+
+   Sort groups.
+
+   Parameters:
+      * **df** (*DataFrame*) -- input dataframe.
+
+      * **col_groupby** (*str**|**list*) -- column/s to groupby with.
+
+      * **col_sortby** (*str**|**list*) -- column/s to sort values
+        with.
+
+      * **subset** (*list*) -- columns (None).
+
+      * **col_subset** (*str*) -- column containing the subset (None).
+
+      * **func** (*str*) -- aggregate function, provided to numpy
+        ('mean').
+
+      * **ascending** (*bool*) -- sort values ascending (True).
+
+   Returns:
+      output dataframe.
+
+   Return type:
+      df (DataFrame)
 
 class roux.lib.df.log(pandas_obj)
 
    Bases: "object"
 
-   TODOs: create the attr using strings e.g. setattr import inspect
-   fun=inspect.currentframe().f_code.co_name
+   Report (log) the changes in the shapes of the dataframe before and
+   after an operation/s.
 
    clean(**kws)
 
@@ -225,141 +708,654 @@ class roux.lib.df.log(pandas_obj)
 
    unstack(**kws)
 
-roux.lib.df.log_apply(df, fun, *args, **kwargs)
+roux.lib.df.log_apply(df, fun, validate_equal_length=False, validate_equal_width=False, validate_equal_shape=False, *args, **kwargs)
+
+   Report (log) the changes in the shapes of the dataframe before and
+   after an operation/s.
+
+   Parameters:
+      * **df** (*DataFrame*) -- input dataframe.
+
+      * **fun** (*object*) -- function to apply on the dataframe.
+
+      * **validate_equal_length** (*bool*) -- Validate that the number
+        of rows i.e. length of the dataframe remains the same before
+        and after the operation.
+
+      * **validate_equal_width** (*bool*) -- Validate that the number
+        of columns i.e. width of the dataframe remains the same before
+        and after the operation.
+
+      * **validate_equal_shape** (*bool*) -- Validate that the number
+        of rows and columns i.e. shape of the dataframe remains the
+        same before and after the operation.
+
+   Keyword parameters:
+      args (tuple): provided to *fun*. kwargs (dict): provided to
+      *fun*.
+
+   Returns:
+      output dataframe.
+
+   Return type:
+      df (DataFrame)
 
 roux.lib.df.log_shape_change(d1, fun='')
 
-roux.lib.df.lower_columns(df, **kws)
-
-roux.lib.df.make_ids(df, cols, ids_have_equal_length=True, sep='--', sort=False)
-
-roux.lib.df.make_ids_sorted(df, cols, ids_have_equal_length, sep='--', sort=True)
-
-roux.lib.df.map_ids(df, df2, colgroupby, col_mergeon, order_subsets=None, **kws_merge)
+   Report the changes in the shapes of a DataFrame.
 
    Parameters:
-      * **df** -- target
+      * **d1** (*dic*) -- dictionary containing the shapes.
 
-      * **df2** -- sources. labels in colgroupby
+      * **fun** (*str*) -- name of the function.
+
+roux.lib.df.lower_columns(df)
+
+   Column names of the dataframe to lower-case letters.
+
+   Parameters:
+      **df** (*DataFrame*) -- input dataframe.
+
+   Returns:
+      output dataframe.
+
+   Return type:
+      df (DataFrame)
+
+roux.lib.df.make_ids(df, cols, ids_have_equal_length, sep='--', sort=False)
+
+   Make ids by joining string ids in more than one columns.
+
+   Parameters:
+      * **df** (*DataFrame*) -- input dataframe.
+
+      * **cols** (*list*) -- columns.
+
+      * **ids_have_equal_length** (*bool*) -- ids have equal length,
+        if True faster processing.
+
+      * **sep** (*str*) -- separator between the ids ('--').
+
+      * **sort** (*bool*) -- sort the ids before joining (False).
+
+   Returns:
+      output series.
+
+   Return type:
+      ds (Series)
+
+roux.lib.df.make_ids_sorted(df, cols, ids_have_equal_length, sep='--')
+
+   Make sorted ids by joining string ids in more than one columns.
+
+   Parameters:
+      * **df** (*DataFrame*) -- input dataframe.
+
+      * **cols** (*list*) -- columns.
+
+      * **ids_have_equal_length** (*bool*) -- ids have equal length,
+        if True faster processing.
+
+      * **sep** (*str*) -- separator between the ids ('--').
+
+   Returns:
+      output series.
+
+   Return type:
+      ds (Series)
 
 roux.lib.df.melt_paired(df, cols_index=None, suffixes=None, cols_value=None)
 
-   Completely/partially melt paired dataframe.
+   Melt a paired dataframe.
+
+   Parameters:
+      * **df** (*DataFrame*) -- input dataframe.
+
+      * **cols_index** (*list*) -- paired index columns (None).
+
+      * **suffixes** (*list*) -- paired suffixes (None).
+
+      * **cols_value** (*list*) -- names of the columns containing the
+        values (None).
+
+   -[ Notes ]-
 
    Partial melt melts selected columns *cols_value*.
 
-   cols_value=['value1','value2'], suffixes=['gene1','gene2'],
+   -[ Examples ]-
 
-roux.lib.df.meltlistvalues(df, collist, rowsep=None)
-
-   for merging dfs with names with df with synonymns param colsyn: col
-   containing tuples of synonymns
-
-roux.lib.df.ranges_to_boolean(df2)
+   Paired parameters:
+      cols_value=['value1','value2'], suffixes=['gene1','gene2'],
 
 roux.lib.df.renameby_replace(df, replaces, ignore=True, **kws)
 
-roux.lib.df.reverse_ids(df, col, colonly=None, fast=False)
+   Rename columns by replacing sub-strings.
 
    Parameters:
-      * **col** -- ids
+      * **df** (*DataFrame*) -- input dataframe.
 
-      * **colonly** -- e.g. sorted
+      * **replaces** (*dict**|**list*) -- from->to format or list
+        containing substrings to remove.
 
-roux.lib.df.reverse_ids_(x)
+      * **ignore** (*bool*) -- if True, not validate the successful
+        replacements.
 
-roux.lib.df.sort_columns_by_values(df, cols_sortby=['mutation gene1', 'mutation gene2'], suffixes=['gene1', 'gene2'])
+   Returns:
+      output dataframe.
 
-   sorts in ascending order.  *sorted* means values are sorted because
+   Return type:
+      df (DataFrame)
+
+   Keyword Arguments:
+      **kws** (*dict*) -- parameters provided to *replacemany*
+      function.
+
+roux.lib.df.sort_columns_by_values(df, cols_sortby=['mutation gene1', 'mutation gene2'], suffixes=['gene1', 'gene2'], clean=False)
+
+   Sort the values in columns in ascending order.
+
+   Parameters:
+      * **df** (*DataFrame*) -- input dataframe.
+
+      * **cols_sortby** (*list*) -- (['mutation gene1','mutation
+        gene2'])
+
+      * **suffixes** (*list*) -- suffixes, without no spaces.
+        (['gene1','gene2'])
+
+   Returns:
+      output dataframe.
+
+   Return type:
+      df (DataFrame)
+
+   -[ Notes ]-
+
+   In the output dataframe, *sorted* means values are sorted because
    gene1>gene2.
 
 roux.lib.df.sort_values_groupby(df, col_groupby, col_sortby, subset=None, col_subset=None, func='mean', ascending=True)
 
+   Sort groups.
+
+   Parameters:
+      * **df** (*DataFrame*) -- input dataframe.
+
+      * **col_groupby** (*str**|**list*) -- column/s to groupby with.
+
+      * **col_sortby** (*str**|**list*) -- column/s to sort values
+        with.
+
+      * **subset** (*list*) -- columns (None).
+
+      * **col_subset** (*str*) -- column containing the subset (None).
+
+      * **func** (*str*) -- aggregate function, provided to numpy
+        ('mean').
+
+      * **ascending** (*bool*) -- sort values ascending (True).
+
+   Returns:
+      output dataframe.
+
+   Return type:
+      df (DataFrame)
+
 roux.lib.df.sort_valuesby_list(df1, by, cats, **kws)
 
-roux.lib.df.split_ids(df1, col, sep='--')
+   Sort dataframe by custom order of items in a column.
 
-roux.lib.df.split_rows(df, collist, rowsep=None)
+   Parameters:
+      * **df1** (*DataFrame*) -- input dataframe.
 
-   for merging dfs with names with df with synonymns param colsyn: col
-   containing tuples of synonymns
+      * **by** (*str*) -- column.
 
-roux.lib.df.subset_cols_by_cutoffs(df, col2cutoffs, quantile=False, outdf=False, fast=False, test=False)
+      * **cats** (*list*) -- ordered list of items.
+
+   Keyword parameters:
+      kws (dict): parameters provided to *sort_values*.
+
+   Returns:
+      output dataframe.
+
+   Return type:
+      df (DataFrame)
+
+roux.lib.df.split_ids(df1, col, sep='--', prefix=None)
+
+   Split joined ids to individual ones.
+
+   Parameters:
+      * **df1** (*DataFrame*) -- input dataframe.
+
+      * **col** (*str*) -- column containing the joined ids.
+
+      * **sep** (*str*) -- separator within the joined ids ('--').
+
+      * **prefix** (*str*) -- prefix of the individual ids (None).
+
+   Returns:
+      output dataframe.
+
+   Return type:
+      df1 (DataFrame)
 
 roux.lib.df.swap_paired_cols(df_, suffixes=['gene1', 'gene2'])
 
+   Swap suffixes of paired columns.
+
+   Parameters:
+      * **df** (*DataFrame*) -- input dataframe.
+
+      * **suffixes** (*list*) -- suffixes.
+
+   Returns:
+      output dataframe.
+
+   Return type:
+      df (DataFrame)
+
+roux.lib.df.to_boolean(df1)
+
+   Boolean from ranges.
+
+   Parameters:
+      **df1** (*DataFrame*) -- input dataframe.
+
+   Returns:
+      output series.
+
+   Return type:
+      ds (Series)
+
 roux.lib.df.to_cat(ds1, cats, ordered=True)
 
-   Series op.
+   To series containing categories.
+
+   Parameters:
+      * **ds1** (*Series*) -- input series.
+
+      * **cats** (*list*) -- categories.
+
+      * **ordered** (*bool*) -- if the categories are ordered (True).
+
+   Returns:
+      output series.
+
+   Return type:
+      ds1 (Series)
 
 roux.lib.df.to_map_binary(df, colgroupby=None, colvalue=None)
 
-   linear mappings to binary map no mappings -> False
+   Convert linear mappings to a binary map
+
+   Parameters:
+      * **df** (*DataFrame*) -- input dataframe.
+
+      * **colgroupby** (*str*) -- name of the column for groupby.
+
+      * **colvalue** (*str*) -- name of the column containing values.
+
+   Returns:
+      output dataframe.
+
+   Return type:
+      df1 (DataFrame)
+
+roux.lib.df.to_multiindex_columns(df, suffixes, test=False)
+
+   Single level columns to multiindex.
+
+   Parameters:
+      * **df** (*DataFrame*) -- input dataframe.
+
+      * **suffixes** (*list*) -- list of suffixes.
+
+      * **test** (*bool*) -- verbose (False).
+
+   Returns:
+      output dataframe.
+
+   Return type:
+      df (DataFrame)
+
+roux.lib.df.to_ranges(df1, colindex, colbool, sort=True)
+
+   Ranges from boolean columns.
+
+   Parameters:
+      * **df1** (*DataFrame*) -- input dataframe.
+
+      * **colindex** (*str*) -- column containing index items.
+
+      * **colbool** (*str*) -- column containing boolean values.
+
+      * **sort** (*bool*) -- sort the dataframe (True).
+
+   Returns:
+      output dataframe.
+
+   Return type:
+      df1 (DataFrame)
+
+roux.lib.df.validate_1_1_mappings(df, subset=None)
+
+   Validate that the papping between items in two columns is 1:1.
+
+   Parameters:
+      * **df** (*DataFrame*) -- input dataframe.
+
+      * **subset** (*list*) -- list of columns.
+
+      * **out** (*str*) -- format of the output.
 
 roux.lib.df.validate_dense(df01, subset=None, duplicates=True, na=True, message=None)
+
+   Validate no missing values and no duplicates in the dataframe.
+
+   Parameters:
+      * **df01** (*DataFrame*) -- input dataframe.
+
+      * **subset** (*list*) -- list of columns.
+
+      * **duplicates** (*bool*) -- whether to check duplicates.
+
+      * **na** (*bool*) -- whether to check na.
+
+      * **message** (*str*) -- error message
+
+roux.lib.df.validate_no_duplicates(df, subset=None)
+
+   Validate that no duplicates (alias of *validate_no_dups*)
+
+roux.lib.df.validate_no_dups(df, subset=None)
+
+   Validate that no duplicates.
+
+   Parameters:
+      * **df** (*DataFrame*) -- input dataframe.
+
+      * **subset** (*list*) -- list of columns.
+
+roux.lib.df.validate_no_na(df, subset=None)
+
+   Validate no missing values in columns.
+
+   Parameters:
+      * **df** (*DataFrame*) -- input dataframe.
+
+      * **subset** (*list*) -- list of columns.
+
+      * **perc** (*bool*) -- output percentages.
+
+   Returns:
+      output stats.
+
+   Return type:
+      ds (Series)
 
 
 roux.lib.dfs module
 ===================
 
-io_df -> io_dfs -> io_files
-
-dtypes 'b'       boolean 'i'       (signed) integer 'u'       unsigned
-integer 'f'       floating-point 'c'       complex-floating point 'O'
-(Python) objects 'S', 'a'  (byte-)string 'U'       Unicode 'V'
-raw data (void)
+For processing multiple pandas DataFrames/Series
 
 roux.lib.dfs.filter_dfs(dfs, cols, how='inner')
 
-roux.lib.dfs.merge_dfs(dfs, **params_merge)
+   Filter dataframes based items in the common columns.
 
-roux.lib.dfs.merge_dfs_auto(dfs, how='left', suffixes=['', '_'], test=False, fast=False, drop_duplicates=True, sort=True, **params_merge)
+   Parameters:
+      * **dfs** (*list*) -- list of dataframes.
+
+      * **cols** (*list*) -- list of columns.
+
+      * **how** (*str*) -- how to filter ('inner')
+
+   Returns
+      dfs (list): list of dataframes.
+
+roux.lib.dfs.merge_dfs(dfs, **kws)
+
+   Merge dataframes from left to right.
+
+   Parameters:
+      **dfs** (*list*) -- list of dataframes.
+
+   Keyword Parameters:
+      kws (dict): parameters provided to *merge*.
+
+   Returns:
+      output dataframe.
+
+   Return type:
+      df (DataFrame)
+
+   -[ Notes ]-
+
+   For example, reduce(lambda x, y: x.merge(y), [1, 2, 3, 4, 5])
+   merges ((((1.merge(2)).merge(3)).merge(4)).merge(5)).
 
 roux.lib.dfs.merge_paired(df1, df2, left_ons, right_on, common=[], right_ons_common=[], how='inner', validates=['1:1', '1:1'], suffixes=None, test=False, verb=True, **kws)
 
-   how='inner', left_ons=['gene id gene1','gene id gene2'], # suffixed
-   common='sample id', # not suffixed right_on='gene id', # to be
-   suffixed right_ons_common=[], # not to be suffixed
+   Merge uppaired dataframes to a paired dataframe.
 
-roux.lib.dfs.merge_subset(df, colsubset, subset, cols_value, on, how='left', suffixes=['', '.1'], **kws_merge)
+   Parameters:
+      * **df1** (*DataFrame*) -- paired dataframe.
 
-   merge a subset from a linear df, sideways
+      * **df2** (*DataFrame*) -- unpaired dataframe.
+
+      * **left_ons** (*list*) -- columns of the *df1* (suffixed).
+
+      * **right_on** (*str**|**list*) -- column/s of the *df2* (to be
+        suffixed).
+
+      * **common** (*str**|**list*) -- common column/s between *df1*
+        and *df2* (not suffixed).
+
+      * **right_ons_common** (*str**|**list*) -- common column/s
+        between *df2* to be used for merging (not to be suffixed).
+
+      * **how** (*str*) -- method of merging ('inner').
+
+      * **validates** (*list*) -- validate mappings for the 1st
+        mapping between *df1* and *df2* and 2nd one between *df1+df2*
+        and *df2* (['1:1','1:1']).
+
+      * **suffixes** (*list*) -- suffixes to be used (None).
+
+      * **test** (*bool*) -- testing (False).
+
+      * **verb** (*bool*) -- verbose (True).
+
+   Keyword Parameters:
+      kws (dict): parameters provided to *merge*.
+
+   Returns:
+      output dataframe.
+
+   Return type:
+      df (DataFrame)
+
+   -[ Examples ]-
+
+   Parameters:
+      how='inner', left_ons=['gene id gene1','gene id gene2'], #
+      suffixed common='sample id', # not suffixed right_on='gene id',
+      # to be suffixed right_ons_common=[], # not to be suffixed
 
 
 roux.lib.dict module
 ====================
 
-roux.lib.dict.convert_tuplekeys2nested(d1)
+Dictionary processing
 
 roux.lib.dict.flip_dict(d)
 
-roux.lib.dict.groupby_value(d)
+   switch values with keys and vice versa.
+
+   Parameters:
+      **d** (*dict*) -- input dictionary.
+
+   Returns:
+      output dictionary.
+
+   Return type:
+      d (dict)
 
 roux.lib.dict.head_dict(d, lines=5)
 
 roux.lib.dict.merge_dict_values(l, test=False)
 
+   Merge dictionary values.
+
+   Parameters:
+      * **l** (*list*) -- list containing the dictionaries.
+
+      * **test** (*bool*) -- verbose.
+
+   Returns:
+      output dictionary.
+
+   Return type:
+      d (dict)
+
 roux.lib.dict.merge_dicts(l)
 
-roux.lib.dict.pprint_dict(d, indent=0)
+   Merge dictionaries.
 
-   thanks to https://stackoverflow.com/a/3229493/3521099
+   Parameters:
+      **l** (*list*) -- list containing the dictionaries.
+
+   Returns:
+      output dictionary.
+
+   Return type:
+      d (dict)
 
 roux.lib.dict.read_dict(p, fmt='', **kws)
 
+   Read dictionary file.
+
+   Parameters:
+      * **p** (*str*) -- path.
+
+      * **fmt** (*str*) -- format of the file.
+
+   Keyword Arguments:
+      **kws** (*d*) -- parameters provided to reader function.
+
+   Returns:
+      output dictionary.
+
+   Return type:
+      d (dict)
+
 roux.lib.dict.read_json(path_to_file, encoding=None)
+
+   Read *.json* file.
+
+   Parameters:
+      **p** (*str*) -- path.
+
+   Returns:
+      output dictionary.
+
+   Return type:
+      d (dict)
 
 roux.lib.dict.read_pickle(p)
 
+   Read *.pickle* file.
+
+   Parameters:
+      **p** (*str*) -- path.
+
+   Returns:
+      output dictionary.
+
+   Return type:
+      d (dict)
+
 roux.lib.dict.read_yaml(p)
+
+   Read *.yaml* file.
+
+   Parameters:
+      **p** (*str*) -- path.
+
+   Returns:
+      output dictionary.
+
+   Return type:
+      d (dict)
 
 roux.lib.dict.sort_dict(d1, by=1, ascending=True)
 
+   Sort dictionary by values.
+
+   Parameters:
+      * **d1** (*dict*) -- input dictionary.
+
+      * **by** (*int*) -- index of the value among the values.
+
+      * **ascending** (*bool*) -- ascending order.
+
+   Returns:
+      output dictionary.
+
+   Return type:
+      d1 (dict)
+
 roux.lib.dict.to_dict(d, p, **kws)
+
+   Save dictionary file.
+
+   Parameters:
+      * **d** (*dict*) -- input dictionary.
+
+      * **p** (*str*) -- path.
+
+   Keyword Arguments:
+      **kws** (*d*) -- parameters provided to export function.
+
+   Returns:
+      path.
+
+   Return type:
+      p (str)
 
 roux.lib.dict.to_json(data, p)
 
+   Save *.json* file.
+
+   Parameters:
+      * **d** (*dict*) -- input dictionary.
+
+      * **p** (*str*) -- path.
+
+   Returns:
+      path.
+
+   Return type:
+      p (str)
+
 roux.lib.dict.to_yaml(d, p, **kws)
+
+   Save *.yaml* file.
+
+   Parameters:
+      * **d** (*dict*) -- input dictionary.
+
+      * **p** (*str*) -- path.
+
+   Keyword Arguments:
+      **kws** (*d*) -- parameters provided to *yaml.safe_dump*.
+
+   Returns:
+      path.
+
+   Return type:
+      p (str)
 
 
 roux.lib.google module
@@ -524,467 +1520,1387 @@ roux.lib.io module
 
 io_df -> io_dfs -> io_files
 
-roux.lib.io.apply_on_paths(ps, func, replaces_outp=None, path=None, replaces_index=None, drop_index=True, colindex='path', filter_rows=None, fast=False, progress_bar=True, params={}, dbug=False, test1=False, kws_read_table={}, **kws)
+roux.lib.io.apply_on_paths(ps, func, replaces_outp=None, replaces_index=None, drop_index=True, colindex='path', filter_rows=None, fast=False, progress_bar=True, params={}, dbug=False, test1=False, kws_read_table={}, **kws)
+
+   Apply a function on list of files.
 
    Parameters:
-      **func** --
+      * **ps** (*str**|**list*) -- paths or string to infer paths
+        using *read_ps*.
 
-   def apply_(p,outd='data/data_analysed',force=False):
-      outp=f"{outd}/{basenamenoext(p)}.pqt' if exists(outp) and not
-      force:
+      * **func** (*function*) -- function to be applied on each of the
+        paths.
 
-         return
+      * **replaces_outp** (*dict**|**function*) -- infer the output
+        path (*outp*) by replacing substrings in the input paths
+        (*p*).
 
-      df01=read_table(p)
+      * **filter_rows** (*dict*) -- filter the rows based on dict,
+        using *rd.filter_rows*.
 
-   apply_on_paths( ps=glob("data/data_analysed/>>*<<"), func=apply_,
-   outd="data/data_analysed/", force=True, fast=False, read_path=True,
-   ) :params path: tuple (colindex,replaces_index) :param
-   replaces_outp: to genrate outp :param replaces_index: to replace
-   (e.g. dirname) in p :param colindex: column containing path
+      * **fast** (*bool*) -- parallel processing (default:False).
+
+      * **progress_bar** (*bool*) -- show progress bar(default:True).
+
+      * **params** (*dict*) -- parameters provided to the
+        *pd.read_csv* function.
+
+      * **dbug** (*bool*) -- debug mode on (default:False).
+
+      * **test1** (*bool*) -- test on one path (default:False).
+
+      * **kws_read_table** (*dict*) -- parameters provided to the
+        *read_table* function (default:{}).
+
+      * **replaces_index** (*object**|**dict**|**list**|**str*) -- for
+        example, 'basenamenoext' if path to basename.
+
+      * **drop_index** (*bool*) -- whether to drop the index column
+        e.g. *path* (default: True).
+
+      * **colindex** (*str*) -- the name of the column containing the
+        paths (default: 'path')
+
+   Keyword parameters:
+      kws (dict): parameters provided to the function.
+
+   -[ Example ]-
+
+   1. Function:
+         def apply_(p,outd='data/data_analysed',force=False):
+            outp=f"{outd}/{basenamenoext(p)}.pqt' if exists(outp) and
+            not force:
+
+               return
+
+            df01=read_table(p)
+
+         apply_on_paths( ps=glob("data/data_analysed/>>*<<"),
+         func=apply_, outd="data/data_analysed/", force=True,
+         fast=False, read_path=True, )
 
 roux.lib.io.backup(p, outd, versioned=False, suffix='', zipped=False, test=True, no_test=False)
 
-   * create version dir in outd
-        1. move ps to version (time) dir with common parents till the
-           level of the version dir
+   Backup a directory
 
-        2. zip or not
+   Steps:
+      * create version dir in outd
 
-   TODOs: chain to if exists and force
+      * move ps to version (time) dir with common parents till the
+        level of the version dir
 
-   trash dirs
-      find and move/zip "find -regex .*/_.*" "find -regex .*/test.*"
+      * zip or not
 
-roux.lib.io.cat(ps, outp)
+   Parameters:
+      * **p** (*str*) -- input path.
 
-   Concatenate text files.
+      * **outd** (*str*) -- output directory path.
+
+      * **versioned** (*bool*) -- custom version for the backup
+        (False).
+
+      * **suffix** (*str*) -- custom suffix for the backup ('').
+
+      * **zipped** (*bool*) -- whether to zip the backup (False).
+
+      * **test** (*bool*) -- testing (True).
+
+      * **no_test** (*bool*) -- no testing (False).
 
 roux.lib.io.check_chunks(outd, col, plot=True)
 
-roux.lib.io.download(url, path=None, outd='data/database', force=False)
+   Create chunks of the tables.
 
-roux.lib.io.get_download_date(path)
+   Parameters:
+      * **outd** (*str*) -- output directory.
+
+      * **col** (*str*) -- the column with values that are used for
+        getting the chunks.
+
+      * **plot** (*bool*) -- plot the chunk sizes (default:True).
+
+   Returns:
+      output dataframe.
+
+   Return type:
+      df3 (DataFrame)
+
+roux.lib.io.download(url, path=None, outd='data/database', force=False, verbose=True)
+
+   Download a file.
+
+   Parameters:
+      * **url** (*str*) -- URL.
+
+      * **path** (*str*) -- custom output path (None)
+
+      * **outd** (*str*) -- output directory ('data/database').
+
+      * **force** (*bool*) -- overwrite output (False).
+
+      * **verbose** (*bool*) -- verbose (True).
+
+   Returns:
+      output path (None)
+
+   Return type:
+      path (str)
 
 roux.lib.io.get_encoding(p)
 
    Get encoding of a file.
 
+   Parameters:
+      **p** (*str*) -- file path
+
+   Returns:
+      encoding.
+
+   Return type:
+      s (string)
+
 roux.lib.io.get_logp(ps)
+
+   Infer the path of the log file.
+
+   Parameters:
+      **ps** (*list*) -- list of paths.
+
+   Returns:
+      path of the output file.
+
+   Return type:
+      p (str)
 
 roux.lib.io.get_path(p)
 
+   Preprocess the path.
+
+   Parameters:
+      **p** (*str*) -- path.
+
+   Returns:
+      processed path.
+
+   Return type:
+      p (str)
+
 roux.lib.io.get_version(suffix='')
+
+   Get the time-based version string.
+
+   Parameters:
+      **suffix** (*string*) -- suffix.
+
+   Returns:
+      version.
+
+   Return type:
+      version (string)
 
 roux.lib.io.post_read_table(df1, clean, tables, verbose=True, **kws_clean)
 
+   Post-reading a table.
+
+   Parameters:
+      * **df1** (*DataFrame*) -- input dataframe.
+
+      * **clean** (*bool*) -- whether to apply *clean* function.
+
+      * **(****)** (*tables*) --
+
+      * **verbose** (*bool*) -- verbose.
+
+   Keyword parameters:
+      kws_clean (dict): paramters provided to the *clean* function.
+
+   Returns:
+      output dataframe.
+
+   Return type:
+      df (DataFrame)
+
 roux.lib.io.pqt2tsv(p)
 
-roux.lib.io.read_excel(p, sheet_name=None, to_dict=False, kws_cloud={}, **params)
+   Convert Apache parquet file to tab-separated.
+
+   Parameters:
+      **p** (*str*) -- path of the input.
+
+   Returns:
+      path of the output.
+
+   Return type:
+      p (str)
+
+roux.lib.io.read_excel(p, sheet_name=None, to_dict=False, kws_cloud={}, **kws)
+
+   Read excel file
+
+   Parameters:
+      * **p** (*str*) -- path of the file.
+
+      * **sheet_name** (*str**|**None*) -- read 1st sheet if None
+        (default:None)
+
+      * **to_dict** (*bool*) -- return *dict* (default:False)
+
+      * **kws_cloud** (*dict*) -- parameters provided to read the file
+        from the google drive (default:{})
+
+   Keyword parameters:
+      kws: parameters provided to the excel reader.
 
 roux.lib.io.read_ps(ps, test=True)
 
-roux.lib.io.read_table(p, params={}, ext=None, test=False, filterby_time=None, clean=True, check_paths=True, kws_clean={}, kws_cloud={}, tables=1, verbose=True, **kws_read_tables)
+   Read a list of paths.
 
-      param replaces_index:
-         'basenamenoext' if path to basename
+   Parameters:
+      * **ps** (*list**|**str*) -- list of paths or a string with
+        wildcard/s.
 
-      param params['columns']:
-         columns to read
+      * **test** (*bool*) -- testing.
 
-      #read many :param drop_index: (True) :param colindex: ('path')
-      :param replaces_index: str|dict|fun 'decimal':'.'
+   Returns:
+      list of paths.
 
-      examples: 1. Specific columns only: params=dict(columns=list)
+   Return type:
+      ps (list)
 
-      2. s='.vcf|vcf.gz' read_table(p,
+roux.lib.io.read_table(p, ext=None, clean=True, filterby_time=None, check_paths=True, test=False, params={}, kws_clean={}, kws_cloud={}, tables=1, verbose=True, **kws_read_tables)
 
-         params_read_csv=dict( #compression='gzip', sep='
-         ',comment='#',header=None, names=replacemany(get_header(path
-         ,comment='#',lineno=-1),['#','
+      Table/s reader.
+
+      Parameters:
+         p (str): path of the file. It could be an input for
+         *read_ps*, which would include strings with wildcards, list
+         etc. ext (str): extension of the file (default: None meaning
+         infered from the path). clean=(default:True).
+         filterby_time=None). check_paths (bool): read files in the
+         path column (default:True). test (bool): testing
+         (default:False). params: parameters provided to the
+         'pd.read_csv' (default:{}). For example
+
+            params['columns']: columns to read.
+
+         kws_clean: parameters provided to 'rd.clean' (default:{}).
+         kws_cloud: parameters for reading files from google-drive
+         (default:{}). tables: how many tables to be read (default:1).
+         verbose: verbose (default:True).
+
+      Keyword parameters:
+         kws_read_tables (dict): parameters provided to *read_tables*
+         function. For example:
+            replaces_index (object|dict|list|str): for example,
+            'basenamenoext' if path to basename. drop_index (bool):
+            whether to drop the index column e.g. *path* (default:
+            True). colindex (str): the name of the column containing
+            the paths (default: 'path')
+
+      Returns:
+         df (DataFrame): output dataframe.
+
+      Examples:
+         1. For reading specific columns only set
+            *params=dict(columns=list)*.
+
+         2. Reading a vcf file.
+               p='>>*<<.vcf|vcf.gz' read_table(p,
+
+                  params_read_csv=dict( #compression='gzip', sep='
+                  ',comment='#',header=None, names=replacemany(get_he
+                  ader(path,comment='#',lineno=-1),['#','
 
    '],'').split('  '))
-         )
-
-      TODOs: 1. deprecate params_read_csv
-
-         if len(params_read_csv.keys())!=0:
-            params=params_read_csv.copy()
+      )
 
 roux.lib.io.read_tables(ps, fast=False, filterby_time=None, drop_index=True, to_dict=False, params={}, tables=None, **kws_apply_on_paths)
 
-   Parameters:
-      **ps** -- list
+   Read multiple tables.
 
-   TODO:
-      info: creation dates of the newest and the oldest files.
+   Parameters:
+      * **ps** (*list*) -- list of paths.
+
+      * **fast** (*bool*) -- parallel processing (default:False)
+
+      * **filterby_time** (*str*) -- filter by time (default:None)
+
+      * **drop_index** (*bool*) -- drop index (default:True)
+
+      * **to_dict** (*bool*) -- output dictionary (default:False)
+
+      * **params** (*dict*) -- parameters provided to the
+        *pd.read_csv* function (default:{})
+
+      * **tables** -- number of tables (default:None).
+
+   Keyword parameters:
+      kws_apply_on_paths (dict): parameters provided to
+      *apply_on_paths*.
+
+   Returns:
+      output dataframe.
+
+   Return type:
+      df (DataFrame)
+
+   TODOs:
+      Parameter to report the creation dates of the newest and the
+      oldest files.
 
 roux.lib.io.read_url(url)
 
-   Read text from a url.
+   Read text from an URL.
+
+   Parameters:
+      **url** (*str*) -- URL link.
+
+   Returns:
+      text content of the URL.
+
+   Return type:
+      s (string)
 
 roux.lib.io.read_zip(p, file_open=None, fun_read=None)
 
-roux.lib.io.to_excel(sheetname2df, datap, append=False, **kws)
+   Read the contents of a zip file.
+
+   Parameters:
+      * **p** (*str*) -- path of the file.
+
+      * **file_open** (*str*) -- path of file within the zip file to
+        open.
+
+      * **fun_read** (*object*) -- function to read the file.
+
+roux.lib.io.to_excel(sheetname2df, outp, append=False, **kws)
+
+   Save excel file.
+
+   Parameters:
+      * **sheetname2df** (*dict*) -- dictionary mapping the sheetname
+        to the dataframe.
+
+      * **outp** (*str*) -- output path.
+
+      * **append** (*bool*) -- append the dataframes (default:False).
+
+   Keyword parameters:
+      kws: parameters provided to the excel writer.
 
 roux.lib.io.to_manytables(df, p, colgroupby, fmt='', ignore=False, **kws_get_chunks)
 
-   Params colvalue:
-      if colgroupby=='chunk'
+   Save table.
 
-   Params fmt:
-      if '=' column names in the folder name e.g. col1=True
+      Parameters:
+         df (DataFrame): the input dataframe. p (str): output path.
+         colgroupby (str|list): columns to groupby with to save the
+         subsets of the data as separate files. fmt (str): if '='
+         column names in the folder name e.g. col1=True. ignore
+         (bool): ignore the warnings (default:False).
 
-   TODOs: 1. fmt='=' by default.
+      Keyword parameters:
+         kws_get_chunks (dict): parameters provided to the
+         *get_chunks* function.
+
+      Returns:
+         p (str): path of the output.
+
+      TODOs:
+         1. Change in default parameter: *fmt='='*.
 
 roux.lib.io.to_outp(ps, outd=None, outp=None, suffix='')
 
-roux.lib.io.to_pathtable(p)
+   Infer output path based on the list of paths.
 
-   temporary back_compatible TODOs: 1. deprecate
+   Parameters:
+      * **ps** (*list*) -- list of paths.
+
+      * **outd** (*str*) -- path of the output directory.
+
+      * **outp** (*str*) -- path of the output file.
+
+      * **suffix** (*str*) -- suffix of the filename.
+
+   Returns:
+      path of the output file.
+
+   Return type:
+      outp (str)
 
 roux.lib.io.to_table(df, p, colgroupby=None, test=False, **kws)
+
+   Save table.
+
+   Parameters:
+      * **df** (*DataFrame*) -- the input dataframe.
+
+      * **p** (*str*) -- output path.
+
+      * **colgroupby** (*str**|**list*) -- columns to groupby with to
+        save the subsets of the data as separate files.
+
+      * **test** (*bool*) -- testing on (default:False).
+
+   Keyword parameters:
+      kws (dict): parameters provided to the *to_manytables* function.
+
+   Returns:
+      path of the output.
+
+   Return type:
+      p (str)
 
 roux.lib.io.to_table_pqt(df, p, engine='fastparquet', compression='gzip', **kws_pqt)
 
 roux.lib.io.to_zip(p, outp=None, fmt='zip')
 
+   Compress a file/directory.
+
+   Parameters:
+      * **p** (*str*) -- path to the file/directory.
+
+      * **outp** (*str*) -- path to the output compressed file.
+
+      * **fmt** (*str*) -- format of the compressed file.
+
+   Returns:
+      path of the compressed file.
+
+   Return type:
+      outp (str)
+
 roux.lib.io.tsv2pqt(p)
 
+   Convert tab-separated file to Apache parquet.
+
+   Parameters:
+      **p** (*str*) -- path of the input.
+
+   Returns:
+      path of the output.
+
+   Return type:
+      p (str)
+
 roux.lib.io.version(p, outd=None, **kws)
+
+   Get the version of the file/directory.
+
+   Parameters:
+      * **p** (*str*) -- path.
+
+      * **outd** (*str*) -- output directory.
+
+   Keyword parameters:
+      kws (dict): provided to *get_version*.
+
+   Returns:
+      version.
+
+   Return type:
+      version (string)
 
 
 roux.lib.seq module
 ===================
 
-roux.lib.seq.aai2nti(i)
+roux.lib.seq.dedup_fasta(fap: str, faoutp=None) -> str
 
-   # nt index is 0-based # aa index is 1-based # test  #
-   dict(zip(range(1,60),[aai2nti(i) for i in range(1,60)]))
+   Deduplicate fasta file.
 
-roux.lib.seq.aathreeletters2one(s)
+   Parameters:
+      * **fap** (*str*) -- path
 
-roux.lib.seq.align(s1, s2, test=False, seqfmt='dna', psm=None, pmm=None, pgo=None, pge=None, matrix=None, outscore=False)
+      * **faoutp** (*_type_**, **optional*) -- output path. Defaults
+        to None.
 
-   Creates pairwise local alignment between seqeunces. Get the
-   visualization and alignment scores. :param s1: seqeunce 1 :param
-   s2: seqeunce 2
+   Returns:
+      output path.
 
-   REF: http://biopython.org/DIST/docs/api/Bio.pairwise2-module.html
-   The match parameters are:
+   Return type:
+      str
 
-   CODE  DESCRIPTION x     No parameters. Identical characters have
-   score of 1, otherwise 0. m     A match score is the score of
-   identical chars, otherwise mismatch
+roux.lib.seq.fa2df(alignedfastap: str, ids2cols=False) -> pandas.core.frame.DataFrame
 
-      score.
+   _summary_
 
-   d     A dictionary returns the score of any pair of characters. c
-   A callback function returns scores. The gap penalty parameters are:
+   Parameters:
+      * **alignedfastap** (*str*) -- path.
 
-   CODE  DESCRIPTION x     No gap penalties. s     Same open and
-   extend gap penalties for both sequences. d     The sequences have
-   different open and extend gap penalties. c     A callback function
-   returns the gap penalties.   -- DNA:  localms:
-   psm=2,pmm=0.5,pgo=-3,pge=-1): Protein: http://resources.qiagenbioi
-   nformatics.com/manuals/clcgenomicsworkbench/650/Use_scoring_matric
-   es.html
+      * **ids2cols** (*bool**, **optional*) -- ids of the sequences to
+        columns. Defaults to False.
 
-roux.lib.seq.align_global(seq1, seq2, test=False)
+   Returns:
+      output dataframe.
 
-roux.lib.seq.atgcRatio(x, seqtype)
+   Return type:
+      DataFrame
 
-roux.lib.seq.bedids2bed(df, col_genomeocoord)
+roux.lib.seq.read_fasta(fap: str, key_type='id', duplicates=False) -> dict
 
-roux.lib.seq.cumulativeSkew(x, seqtype)
+   Read fasta
 
-roux.lib.seq.dedup_fasta(fap, faoutp=None)
+   Parameters:
+      * **fap** (*str*) -- path
 
-roux.lib.seq.diDiKGap(x, g, m4)
+      * **key_type** (*str**, **optional*) -- key type. Defaults to
+        'id'.
 
-roux.lib.seq.diMonoKGap(x, g, m3)
+      * **duplicates** (*bool**, **optional*) -- duplicates present.
+        Defaults to False.
 
-roux.lib.seq.diTriKGap(x, g, m5)
+   Returns:
+      data.
 
-roux.lib.seq.fa2df(alignedfastap, ids2cols=False)
+   Return type:
+      dict
 
-roux.lib.seq.fap2id2seq(fap)
-
-roux.lib.seq.gcContent(x, seqtype)
-
-roux.lib.seq.genomeocoords2bed(df, col_genomeocoord)
-
-roux.lib.seq.genomeocoords2sections(genomecoord)
-
-roux.lib.seq.get_align_metrics(alignments, outscore=False, test=False)
-
-roux.lib.seq.get_seq_feats(X, cfg)
-
-   cfg={'seqtype':'DNA', 'kTuple':3,
-
-      'g':5,} # kGap
-
-roux.lib.seq.gffatributes2ids(s)
-
-   Deconvolutes ids from *attributes* column in GFF3 to seprate
-   columns. :param s: attribute string. :returns: tuple of ids
-
-roux.lib.seq.hamming_distance(s1, s2)
-
-   Return the Hamming distance between equal-length sequences
-
-roux.lib.seq.ids2seqs2fasta(ids2seqs, fastap)
-
-roux.lib.seq.kmers(seq, k)
-
-roux.lib.seq.monoDiKGap(x, g, m3)
-
-roux.lib.seq.monoMonoKGap(x, g, m2)
-
-   AA      0-gap (2-mer) A_A     1-gap A__A    2-gap A___A   3-gap
-   A____A  4-gap
-
-roux.lib.seq.monoTriKGap(x, g, m4)
-
-roux.lib.seq.process_fasta(infap, outfap, deff, deff_params)
-
-roux.lib.seq.pseudoKNC(x, kTuple, elements)
-
-roux.lib.seq.read_fasta(fap, key_type='id', duplicates=False)
+   TODOs:
+      1. Check for duplicate keys.
 
 roux.lib.seq.reverse_complement(s)
 
-roux.lib.seq.reverse_complement_multintseq(seq, nt2complement)
+   Reverse complement.
 
-roux.lib.seq.reverse_complement_multintseqreg(seq, multint2regcomplement, nt2complement)
+   Parameters:
+      **s** (*str*) -- sequence
 
-roux.lib.seq.seq_with_substitution(record, pos, sub, test=False)
+   Returns:
+      reverse complemented sequence
 
-roux.lib.seq.str2seq(s, prt=False)
+   Return type:
+      s (str)
 
-roux.lib.seq.to_fasta(ids2seqs, fastap)
+roux.lib.seq.to_bed(df, col_genomeocoord)
 
-roux.lib.seq.translate(dnaseq, fmtout=<class 'str'>, tax_id=None)
+   Genome co-ordinates to bed.
 
-   Translates a DNA seqeunce :param dnaseq: DNA sequence :param
-   fmtout: format of output sequence
+   Parameters:
+      * **df** (*DataFrame*) -- input dataframe.
 
-roux.lib.seq.triDiKGap(x, g, m5)
+      * **col_genomeocoord** (*str*) -- column with the genome
+        coordinates.
 
-roux.lib.seq.triMonoKGap(x, g, m4)
+   Returns:
+      output dataframe.
 
-roux.lib.seq.zCurve(x, seqtype)
+   Return type:
+      DataFrame
+
+roux.lib.seq.to_fasta(ids2seqs: dict, fastap: str) -> str
+
+   Save fasta file.
+
+   Parameters:
+      * **ids2seqs** (*dict*) -- dictionary mapping the sequence name
+        to the sequence.
+
+      * **fastap** (*str*) -- path of the fasta file
+
+   Returns:
+      path of the fasta file
+
+   Return type:
+      fastap (str)
+
+roux.lib.seq.to_genomeocoords(genomecoord: str) -> tuple
+
+   String-formated genome co-ordinates to separated values.
+
+   Parameters:
+      **genomecoord** (*str*) --
+
+   Raises:
+      **ValueError** -- format of the genome co-ordinates.
+
+   Returns:
+      separated values i.e. chrom,start,end,strand
+
+   Return type:
+      tuple
+
+roux.lib.seq.to_seq(s: str, prt=False) -> <module 'Bio.Seq' from '/home/rohan/anaconda3/lib/python3.8/site-packages/Bio/Seq.py'>
+
+   String to Seq object.
+
+   Parameters:
+      * **s** (*str*) -- input string.
+
+      * **prt** (*bool**, **optional*) -- format. Defaults to False.
+
+   Returns:
+      Seq object.
+
+   Return type:
+      Seq
+
+roux.lib.seq.translate(dnaseq: str, fmtout=<class 'str'>, tax_id=None) -> str
+
+   Translates a DNA sequence :param dnaseq: DNA sequence :type dnaseq:
+   str :param fmtout: format of output sequence. Defaults to str.
+   :type fmtout: _type_, optional :param tax_id: _description_.
+   Defaults to None. :type tax_id: _type_, optional
+
+   Returns:
+      protein sequence.
+
+   Return type:
+      str
 
 
 roux.lib.set module
 ===================
 
+Sets.
+
 roux.lib.set.bools2intervals(v)
 
-roux.lib.set.compare_lists_jaccard(dn2list, jaccard=False, count=True, fast=False, test=False)
+   Convert bools to intervals.
 
-   TODO: feed as an estimator to df.corr() TODO: way to fill up the
-   symetric half of the adjacency matrix
+   Parameters:
+      **v** (*list*) -- list of bools.
 
-roux.lib.set.dfbool2intervals(df, colbool)
+   Returns:
+      intervals.
 
-   ds contains bool values
-
-roux.lib.set.difference(l1, l2)
+   Return type:
+      l (list)
 
 roux.lib.set.dropna(x)
 
+   Drop *np.nan* items from a list.
+
+   Parameters:
+      **x** (*list*) -- list.
+
+   Returns:
+      list.
+
+   Return type:
+      x (list)
+
 roux.lib.set.flatten(l)
+
+   List of lists to list.
+
+   Parameters:
+      **l** (*list*) -- input list.
+
+   Returns:
+      output list.
+
+   Return type:
+      l (list)
 
 roux.lib.set.get_alt(l1, s)
 
-roux.lib.set.get_windows(a, size=None, overlap=None, segments=None, overlap_fraction=None, stretch_last=False, out_ranges=True)
+   Get alternate item between two.
 
    Parameters:
-      **out_ranges** -- ranges if True else positions.
+      * **l1** (*list*) -- list.
 
-   Notes: int gives floor.
+      * **s** (*str*) -- item.
 
-roux.lib.set.group_list_bylen(l, length)
+   Returns:
+      alternate item.
+
+   Return type:
+      s (str)
+
+roux.lib.set.get_windows(a, size=None, overlap=None, windows=None, overlap_fraction=None, stretch_last=False, out_ranges=True)
+
+   Windows/segments from a range.
+
+   Parameters:
+      * **a** (*list*) -- range.
+
+      * **size** (*int*) -- size of the windows.
+
+      * **windows** (*int*) -- number of windows.
+
+      * **overlap_fraction** (*float*) -- overlap fraction.
+
+      * **overlap** (*int*) -- overlap length.
+
+      * **stretch_last** (*bool*) -- stretch last window.
+
+      * **out_ranges** (*bool*) -- whether to output ranges.
+
+   Returns:
+      output dataframe.
+
+   Return type:
+      df1 (DataFrame)
+
+   -[ Notes ]-
+
+   1. For development, use of *int* provides *np.floor*.
 
 roux.lib.set.intersection(l)
 
+   Intersections of lists.
+
+   Parameters:
+      **l** (*list*) -- list of lists.
+
+   Returns:
+      list.
+
+   Return type:
+      l (list)
+
 roux.lib.set.intersections(dn2list, jaccard=False, count=True, fast=False, test=False)
 
-   TODO: feed as an estimator to df.corr() TODO: way to fill up the
-   symetric half of the adjacency matrix
+   Get intersections between lists.
 
-roux.lib.set.jaccard_index(l1, l2)
+   Parameters:
+      * **dn2list** (*dist*) -- dictionary mapping to lists.
 
-roux.lib.set.jaccard_index_df(df)
+      * **jaccard** (*bool*) -- return jaccard indices.
 
-roux.lib.set.jaccard_index_dict(dn2list, jaccard=True, count=False, fast=False, test=False)
+      * **count** (*bool*) -- return counts.
+
+      * **fast** (*bool*) -- fast.
+
+      * **test** (*bool*) -- verbose.
+
+   Returns:
+      output dataframe.
+
+   Return type:
+      df (DataFrame)
+
+   TODOs:
+      1. feed as an estimator to *df.corr()*.
+
+      2. faster processing by filling up the symetric half of the
+         adjacency matrix.
 
 roux.lib.set.list2intersection(l)
 
-roux.lib.set.list2str(x)
+   Intersections of lists.
+
+   Parameters:
+      **l** (*list*) -- list of lists.
+
+   Returns:
+      list.
+
+   Return type:
+      l (list)
+
+roux.lib.set.list2ranges(l)
+
+roux.lib.set.list2str(x, ignore=False)
+
+   Returns string if single item in a list.
+
+   Parameters:
+      **x** (*list*) -- list
+
+   Returns:
+      string.
+
+   Return type:
+      s (str)
 
 roux.lib.set.list2union(l)
 
-roux.lib.set.list_value_counts(l)
+   Union of lists.
 
-roux.lib.set.merge_unique_dropna(l)
+   Parameters:
+      **l** (*list*) -- list of lists.
+
+   Returns:
+      list.
+
+   Return type:
+      l (list)
 
 roux.lib.set.nintersection(l)
 
+   Count the items in intersetion.
+
+   Parameters:
+      **l** (*list*) -- list of lists.
+
+   Returns:
+      count.
+
+   Return type:
+      i (int)
+
 roux.lib.set.nunion(l)
+
+   Count the items in union.
+
+   Parameters:
+      **l** (*list*) -- list of lists.
+
+   Returns:
+      count.
+
+   Return type:
+      i (int)
 
 roux.lib.set.nunique(l, **kws)
 
+   Count unique items in a list
+
+   Parameters:
+      **l** (*list*) -- list
+
+   Returns:
+      count.
+
+   Return type:
+      i (int)
+
 roux.lib.set.range_overlap(l1, l2)
 
-roux.lib.set.rankwithlist(l, lwith, test=False)
+   Overlap between ranges.
 
-   rank l wrt lwith
+   Parameters:
+      * **l1** (*list*) -- start and end integers of one range.
 
-roux.lib.set.sort_list_by_list(l, byl)
+      * **l2** (*list*) -- start and end integers of other range.
+
+   Returns:
+      overlapped range.
+
+   Return type:
+      l (list)
 
 roux.lib.set.to_list(l1, p)
 
-roux.lib.set.tuple2str(tup, sep='; ')
+   Save list.
+
+   Parameters:
+      * **l1** (*list*) -- input list.
+
+      * **p** (*str*) -- path.
+
+   Returns:
+      path.
+
+   Return type:
+      p (str)
 
 roux.lib.set.union(l)
 
+   Union of lists.
+
+   Parameters:
+      **l** (*list*) -- list of lists.
+
+   Returns:
+      list.
+
+   Return type:
+      l (list)
+
 roux.lib.set.unique(l)
 
-roux.lib.set.unique_dropna(l)
+   Unique items in a list.
 
-roux.lib.set.unique_dropna_str(l, sep='; ')
+   Parameters:
+      **l** (*list*) -- input list.
 
-roux.lib.set.unique_str(l1)
+   Returns:
+      list.
+
+   Return type:
+      l (list)
+
+roux.lib.set.unique_str(l, **kws)
+
+   Unique single item from a list.
+
+   Parameters:
+      **l** (*list*) -- input list.
+
+   Returns:
+      list.
+
+   Return type:
+      l (list)
 
 
 roux.lib.str module
 ===================
 
-
-"io_strs"
----------
+Strings.
 
 roux.lib.str.align(s1, s2, prefix=False, suffix=False, common=True)
 
-   test: [ get_prefix(source,target,common=False),
-   get_prefix(source,target,common=True),
-   get_suffix(source,target,common=False),
-   get_suffix(source,target,common=True),]
-
-roux.lib.str.bracket(s, sbracket)
-
-roux.lib.str.byte2str(b)
-
-roux.lib.str.convertstr2format(col, form)
-
-   Convert input string to input regex (*form*).
+   Align strings.
 
    Parameters:
-      * **col** -- input string.
+      * **s1** (*str*) -- string #1.
 
-      * **form** -- eg. for hdf5: *"^[a-zA-Z_][a-zA-Z0-9_]*$"*
+      * **s2** (*str*) -- string #2.
 
-roux.lib.str.decode(obscured, out=None, **kws)
+      * **prefix** (*str*) -- prefix.
 
-roux.lib.str.dict2str(d1, sep=';', sep2='=')
+      * **suffix** (*str*) -- suffix.
+
+      * **common** (*str*) -- common substring.
+
+   Returns:
+      output list.
+
+   Return type:
+      l (list)
+
+   -[ Notes ]-
+
+   1. Code to test:
+         [ get_prefix(source,target,common=False),
+         get_prefix(source,target,common=True),
+         get_suffix(source,target,common=False),
+         get_suffix(source,target,common=True),]
+
+roux.lib.str.decode(s, out=None, **kws)
+
+   Decode data from a string.
+
+   Parameters:
+      * **s** (*string*) -- encoded string.
+
+      * **out** (*str*) -- output format (dict|df).
+
+   Keyword parameters:
+      kws: parameters provided to *dict2df*.
+
+   Returns:
+      output data.
+
+   Return type:
+      d (dict|DataFrame)
+
+roux.lib.str.dict2str(d1, sep=';', sep_equal='=')
+
+   Dictionary to string.
+
+   Parameters:
+      * **d** (*dict*) -- dictionary.
+
+      * **sep** (*str*) -- separator between entries (default:';').
+
+      * **sep_equal** (*str*) -- separator between the keys and the
+        values (default:'=').
+
+   Returns:
+      string.
+
+   Return type:
+      s (str)
 
 roux.lib.str.encode(data, **kws)
 
-roux.lib.str.findall(s, substring, outends=False, outstrs=False, suffixlen=0)
+   Encode the data as a string.
 
-roux.lib.str.get_bracket(s, l='(', r=')')
+   Parameters:
+      **data** (*dict**|**Series*) -- input data.
+
+   Keyword parameters:
+      kws: parameters provided to *encode*.
+
+   Returns:
+      output string.
+
+   Return type:
+      s (string)
+
+roux.lib.str.findall(s, ss, outends=False, outstrs=False, suffixlen=0)
+
+   Find the substrings or their locations in a string.
+
+   Parameters:
+      * **s** (*string*) -- input string.
+
+      * **ss** (*string*) -- substring.
+
+      * **outends** (*bool*) -- output end positions.
+
+      * **outstrs** (*bool*) -- output strings.
+
+      * **suffixlen** (*int*) -- length of the suffix.
+
+   Returns:
+      output list.
+
+   Return type:
+      l (list)
+
+roux.lib.str.get_bracket(s, leftmarker='(', righttmarker=')')
+
+   Get bracketed substrings.
+
+   Parameters:
+      * **s** (*string*) -- string.
+
+      * **leftmarker** (*str*) -- marker on the left.
+
+      * **rightmarker** (*str*) -- marker on the right.
+
+   Returns:
+      string.
+
+   Return type:
+      s (str)
+
+   TODOs:
+      1. Use *get_marked_substrings*.
 
 roux.lib.str.get_fix(s1, s2, **kws)
 
+   Infer common prefix or suffix.
+
+   Parameters:
+      * **s1** (*str*) -- 1st string.
+
+      * **s2** (*str*) -- 2nd string.
+
+   Keyword parameters:
+      kws: parameters provided to the *get_prefix* and *get_suffix*
+      functions.
+
+   Returns:
+      prefix or suffix.
+
+   Return type:
+      s (str)
+
+roux.lib.str.get_marked_substrings(s, leftmarker='{', rightmarker='}', leftoff=0, rightoff=0)
+
+   Get the substrings flanked with markers from a string.
+
+   Parameters:
+      * **s** (*str*) -- input string.
+
+      * **leftmarker** (*str*) -- marker on the left.
+
+      * **rightmarker** (*str*) -- marker on the right.
+
+      * **leftoff** (*int*) -- offset on the left.
+
+      * **rightoff** (*int*) -- offset on the right.
+
+   Returns:
+      list of substrings.
+
+   Return type:
+      l (list)
+
 roux.lib.str.get_prefix(s1, s2, common=True, clean=True)
+
+   Get the prefix of the strings
+
+   Parameters:
+      * **s1** (*str*) -- 1st string.
+
+      * **s2** (*str*) -- 2nd string.
+
+      * **common** (*bool*) -- get the common prefix (default:True).
+
+      * **clean** (*bool*) -- clean the leading and trailing
+        whitespaces (default:True).
+
+   Returns:
+      prefix.
+
+   Return type:
+      s (str)
 
 roux.lib.str.get_suffix(s1, s2, common=True, clean=True)
 
-roux.lib.str.getall_fillers(s, leftmarker='{', rightmarker='}', leftoff=0, rightoff=0)
-
-roux.lib.str.isstrallowed(s, form)
-
-   Checks is input string conforms to input regex (*form*).
+   Get the suffix of the strings
 
    Parameters:
-      * **s** -- input string.
+      * **s1** (*str*) -- 1st string.
 
-      * **form** -- eg. for hdf5: *"^[a-zA-Z_][a-zA-Z0-9_]*$"*
+      * **s2** (*str*) -- 2nd string.
+
+      * **common** (*bool*) -- get the common prefix (default:True).
+
+      * **clean** (*bool*) -- clean the leading and trailing
+        whitespaces (default:True).
+
+   Returns:
+      suffix.
+
+   Return type:
+      s (str)
+
+roux.lib.str.getall_fillers(s, leftmarker='{', rightmarker='}', leftoff=0, rightoff=0)
+
+   Get the substrings flanked with markers from a string.
+
+   Parameters:
+      * **s** (*str*) -- input string.
+
+      * **leftmarker** (*str*) -- marker on the left.
+
+      * **rightmarker** (*str*) -- marker on the right.
+
+      * **leftoff** (*int*) -- offset on the left.
+
+      * **rightoff** (*int*) -- offset on the right.
+
+   Returns:
+      list of substrings.
+
+   Return type:
+      l (list)
 
 roux.lib.str.linebreaker(i, break_pt=16, sep=' ')
 
-   used for adding labels in plots.
+   Insert >>`<<newline`s within a string.
 
    Parameters:
-      * **l** -- list of strings
+      * **i** (*str*) -- string.
 
-      * **break_pt** -- number, insert new line after this many
-        letters
+      * **break_pt** (*int*) -- insert *newline* at this interval.
 
-roux.lib.str.list2ranges(l)
+      * **sep** (*string*) -- separator to split the string with.
+
+   Returns:
+      output string.
+
+   Return type:
+      s (string)
 
 roux.lib.str.make_pathable_string(s, replacewith='_')
 
-   Removes symbols from a string to be compatible with directory
-   structure.
+   Normalise a string to be used as a path of file.
 
    Parameters:
-      **s** -- string
+      * **s** (*string*) -- input string.
+
+      * **replacewith** (*str*) -- replace the whitespaces or
+        incompatible characters with.
+
+   Returns:
+      output string.
+
+   Return type:
+      s (string)
+
+roux.lib.str.mark_substrings(s, ss, leftmarker='(', rightmarker=')')
+
+   Mark sub-string/s in a string.
+
+   Parameters:
+      * **s** (*str*) -- input string.
+
+      * **ss** (*str*) -- substring.
+
+      * **leftmarker** (*str*) -- marker on the left.
+
+      * **rightmarker** (*str*) -- marker on the right.
+
+   Returns:
+      string.
+
+   Return type:
+      s (str)
 
 roux.lib.str.normalisestr(s)
 
+   Normalise string.
+
+   Parameters:
+      **s** (*string*) -- input string.
+
+   Returns:
+      output string.
+
+   Return type:
+      s (string)
+
 roux.lib.str.num2str(num, magnitude=False, coff=10000, decimals=0)
 
-   TODOs 1. ~ if magnitude else not
+   Number to string.
 
-roux.lib.str.remove_accents_df(df)
+   Parameters:
+      * **num** (*int*) -- number.
+
+      * **magnitude** (*bool*) -- use magnitudes (default:False).
+
+      * **coff** (*int*) -- cutoff (default:10000).
+
+      * **decimals** (*int*) -- decimal points (default:0).
+
+   Returns:
+      string.
+
+   Return type:
+      s (str)
+
+   TODOs
+      1. ~ if magnitude else not
 
 roux.lib.str.removesuffix(s1, suffix)
 
-   TODOS:  deprecate in py>39 use .removesuffix() instead.
+   Remove suffix.
+
+   Paramters:
+      s1 (str): input string. suffix (str): suffix.
+
+   Returns:
+      string without the suffix.
+
+   Return type:
+      s1 (str)
+
+   TODOs:
+      1. Deprecate in py>39 use .removesuffix() instead.
 
 roux.lib.str.replace_many(s, replaces, replacewith='', ignore=False)
 
+   Rename by replacing sub-strings.
+
+   Parameters:
+      * **s** (*str*) -- input string.
+
+      * **replaces** (*dict**|**list*) -- from->to format or list
+        containing substrings to remove.
+
+      * **replacewith** (*str*) -- replace to in case *replaces* is a
+        list.
+
+      * **ignore** (*bool*) -- if True, not validate the successful
+        replacements.
+
+   Returns:
+      output dataframe.
+
+   Return type:
+      s (DataFrame)
+
 roux.lib.str.replacebyposition(s, i, replaceby)
 
-roux.lib.str.replacelist(l, replaces, replacewith='')
+   Substitute character in a string.
+
+   Parameters:
+      * **s** (*string*) -- string.
+
+      * **i** (*int*) -- location.
+
+      * **replaceby** (*string*) -- character to substitute with.
+
+   Returns:
+      output string.
+
+   Return type:
+      s (string)
 
 roux.lib.str.replacemany(s, replaces, replacewith='', ignore=False)
 
-roux.lib.str.s2re(s, ss2re)
-
-roux.lib.str.splitlabel(label, splitby=' ', ctrl='__')
-
-   used for adding labels in plots.
+   Rename by replacing sub-strings.
 
    Parameters:
-      * **label** -- string
+      * **s** (*str*) -- input string.
 
-      * **splitby** -- string split the label by this character/string
+      * **replaces** (*dict**|**list*) -- from->to format or list
+        containing substrings to remove.
 
-      * **ctrl** -- string, marker that denotes a control condition
+      * **replacewith** (*str*) -- replace to in case *replaces* is a
+        list.
+
+      * **ignore** (*bool*) -- if True, not validate the successful
+        replacements.
+
+   Returns:
+      output dataframe.
+
+   Return type:
+      s (DataFrame)
 
 roux.lib.str.str2dict(s, sep=';', sep_equal='=')
 
-   thanks to https://stackoverflow.com/a/186873/3521099
+   String to dictionary.
+
+   Parameters:
+      * **s** (*str*) -- string.
+
+      * **sep** (*str*) -- separator between entries (default:';').
+
+      * **sep_equal** (*str*) -- separator between the keys and the
+        values (default:'=').
+
+   Returns:
+      dictionary.
+
+   Return type:
+      d (dict)
+
+   -[ References ]-
+
+   1. https://stackoverflow.com/a/186873/3521099
 
 roux.lib.str.str2num(s)
 
-roux.lib.str.str2tiles(s, tilelen=10, test=False)
+   String to number.
 
-roux.lib.str.str2urlformat(s)
+   Parameters:
+      **s** (*str*) -- string.
 
-roux.lib.str.str_ranges2list(s, func=<class 'int'>, range_marker='-', sep=',', replace=['[', ']'])
+   Returns:
+      number.
 
-roux.lib.str.str_split(strng, sep, pos)
+   Return type:
+      i (int)
 
-   https://stackoverflow.com/a/52008134/3521099
+roux.lib.str.substitution(s, i, replaceby)
 
-roux.lib.str.strlist2one(l, label='')
+   Substitute character in a string.
+
+   Parameters:
+      * **s** (*string*) -- string.
+
+      * **i** (*int*) -- location.
+
+      * **replaceby** (*string*) -- character to substitute with.
+
+   Returns:
+      output string.
+
+   Return type:
+      s (string)
+
+roux.lib.str.to_path(s, replacewith='_')
+
+   Normalise a string to be used as a path of file.
+
+   Parameters:
+      * **s** (*string*) -- input string.
+
+      * **replacewith** (*str*) -- replace the whitespaces or
+        incompatible characters with.
+
+   Returns:
+      output string.
+
+   Return type:
+      s (string)
 
 roux.lib.str.tuple2str(tup, sep=' ')
+
+   Join tuple items.
+
+   Parameters:
+      * **tup** (*tuple**|**list*) -- input tuple/list.
+
+      * **sep** (*str*) -- separator between the items.
+
+   Returns:
+      output string.
+
+   Return type:
+      s (str)
 
 
 roux.lib.sys module
@@ -994,28 +2910,125 @@ io_sys -> io_files
 
 roux.lib.sys.basenamenoext(p)
 
-roux.lib.sys.create_symlink(p, outp, test=False)
+   Basename without the extension.
+
+   Parameters:
+      **p** (*str*) -- path.
+
+   Returns:
+      output.
+
+   Return type:
+      s (str)
+
+roux.lib.sys.create_symlink(p: str, outp: str, test=False)
+
+   Create symbolic links.
+
+   Parameters:
+      * **p** (*str*) -- input path.
+
+      * **outp** (*str*) -- output path.
+
+      * **test** (*bool**, **optional*) -- test. Defaults to False.
+
+   Returns:
+      output path.
+
+   Return type:
+      outp (str)
 
 roux.lib.sys.get_all_subpaths(d='.', include_directories=False)
 
-   Get all the subpaths (folders and files) from a path.
+   Get all the subpaths.
+
+   Parameters:
+      * **d** (*str**, **optional*) -- _description_. Defaults to '.'.
+
+      * **include_directories** (*bool**, **optional*) -- to include
+        the directories. Defaults to False.
+
+   Returns:
+      sub-paths.
+
+   Return type:
+      paths (list)
 
 roux.lib.sys.get_datetime(outstr=True)
 
-roux.lib.sys.get_deps(cfg=None, deps=[])
+   Get the date and time.
 
-roux.lib.sys.get_env(env_name)
+   Parameters:
+      **outstr** (*bool**, **optional*) -- string output. Defaults to
+      True.
+
+   Returns:
+      date and time.
+
+   Return type:
+      s
+
+roux.lib.sys.get_env(env_name: str)
+
+   Get the virtual environment as a dictionary.
+
+   Parameters:
+      **env_name** (*str*) -- name of the environment.
+
+   Returns:
+      parameters of the virtual environment.
+
+   Return type:
+      d (dict)
 
 roux.lib.sys.get_excecution_location(depth=1)
 
+   Get the location of the function being executed.
+
+   Parameters:
+      **depth** (*int**, **optional*) -- Depth of the location.
+      Defaults to 1.
+
+   Returns:
+      filename and line number.
+
+   Return type:
+      tuple (tuple)
+
 roux.lib.sys.get_logger(program='program', argv=None, level=None, dp=None)
+
+   Get the logging object.
+
+   Parameters:
+      * **program** (*str**, **optional*) -- name of the program.
+        Defaults to 'program'.
+
+      * **argv** (*_type_**, **optional*) -- arguments. Defaults to
+        None.
+
+      * **level** (*_type_**, **optional*) -- level of logging.
+        Defaults to None.
+
+      * **dp** (*_type_**, **optional*) -- _description_. Defaults to
+        None.
 
 roux.lib.sys.get_time()
 
    Gets current time in a form of a formated string. Used in logger
    function.
 
-roux.lib.sys.input_binary(q)
+roux.lib.sys.input_binary(q: str)
+
+   Get input in binary format.
+
+   Parameters:
+      **q** (*str*) -- question.
+
+   Returns:
+      response.
+
+   Return type:
+      b (bool)
 
 roux.lib.sys.is_interactive()
 
@@ -1023,25 +3036,27 @@ roux.lib.sys.is_interactive()
 
 roux.lib.sys.is_interactive_notebook()
 
-      Check if the UI is interactive e.g. jupyter or command line.
+   Check if the UI is interactive e.g. jupyter or command line.
 
-      difference in sys.module of notebook and shell
-      'IPython.core.completerlib',
+      Notes:
+         1. Difference in sys.module of notebook and shell
+               'IPython.core.completerlib',
+               'IPython.core.payloadpage', 'IPython.utils.tokenutil',
+               '_sysconfigdata_m_linux_x86_64-linux-gnu',
+               'faulthandler', 'imp', 'ipykernel.codeutil',
+               'ipykernel.datapub', 'ipykernel.displayhook',
+               'ipykernel.heartbeat', 'ipykernel.iostream',
+               'ipykernel.ipkernel', 'ipykernel.kernelapp',
+               'ipykernel.parentpoller', 'ipykernel.pickleutil',
+               'ipykernel.pylab', 'ipykernel.pylab.backend_inline',
+               'ipykernel.pylab.config', 'ipykernel.serialize',
+               'ipykernel.zmqshell', 'storemagic'
 
-         'IPython.core.payloadpage', 'IPython.utils.tokenutil',
-         '_sysconfigdata_m_linux_x86_64-linux-gnu', 'faulthandler',
-         'imp', 'ipykernel.codeutil', 'ipykernel.datapub',
-         'ipykernel.displayhook', 'ipykernel.heartbeat',
-         'ipykernel.iostream', 'ipykernel.ipkernel',
-         'ipykernel.kernelapp', 'ipykernel.parentpoller',
-         'ipykernel.pickleutil', 'ipykernel.pylab',
-         'ipykernel.pylab.backend_inline', 'ipykernel.pylab.config',
-         'ipykernel.serialize', 'ipykernel.zmqshell', 'storemagic'
+         Code to find the difference:
+            from roux.global_imports import * import sys with
+            open('notebook.txt','w') as f:
 
-      # code from roux.global_imports import * import sys with
-      open('notebook.txt','w') as f:
-
-         f.write('
+               f.write('
 
    '.join(sys.modules))
 
@@ -1055,38 +3070,177 @@ roux.lib.sys.is_interactive_notebook()
 
    ')).difference(open('shell.txt','r').read().split(' '))
 
-roux.lib.sys.makedirs(p, exist_ok=True, **kws)
+      Reference:
+         1. https://stackoverflow.com/a/22424821
 
-roux.lib.sys.p2time(filename, time_type='m')
+roux.lib.sys.makedirs(p: str, exist_ok=True, **kws)
+
+   Make directories recursively.
+
+   Parameters:
+      * **p** (*str*) -- path.
+
+      * **exist_ok** (*bool**, **optional*) -- no error if the
+        directory exists. Defaults to True.
+
+   Returns:
+      the path of the directory.
+
+   Return type:
+      >>p_<< (str)
+
+roux.lib.sys.p2time(filename: str, time_type='m')
 
    Get the creation/modification dates of files.
 
-roux.lib.sys.ps2time(ps, **kws_p2time)
+   Parameters:
+      * **filename** (*str*) -- filename.
+
+      * **time_type** (*str**, **optional*) -- _description_. Defaults
+        to 'm'.
+
+   Returns:
+      time.
+
+   Return type:
+      time (str)
+
+roux.lib.sys.ps2time(ps: list, **kws_p2time)
+
+   Get the times for a list of files.
+
+   Parameters:
+      **ps** (*list*) -- list of paths.
+
+   Returns:
+      paths mapped to corresponding times.
+
+   Return type:
+      ds (Series)
 
 roux.lib.sys.runbash(s1, env, test=False, **kws)
 
-   TODOs: 1. logp 2. error ignoring
-
-roux.lib.sys.runbash_tmp(s1, env, df1=None, inp='INPUT', input_type='df', output_type='path', tmp_infn='in.txt', tmp_outfn='out.txt', outp=None, force=False, test=False, **kws)
+   Run a bash command.
 
    Parameters:
-      **df1** -- input dataframe to be saved as tsv
+      * **s1** (*str*) -- command.
+
+      * **env** (*str*) -- environment name.
+
+      * **test** (*bool**, **optional*) -- testing. Defaults to False.
+
+   Returns:
+      output of the *subprocess.call* function.
+
+   Return type:
+      output
+
+   TODOs:
+      1. logp
+
+      2. error ignoring
+
+roux.lib.sys.runbash_tmp(s1: str, env: str, df1=None, inp='INPUT', input_type='df', output_type='path', tmp_infn='in.txt', tmp_outfn='out.txt', outp=None, force=False, test=False, **kws)
+
+   Run a bash command in */tmp* directory.
+
+   Parameters:
+      * **s1** (*str*) -- command.
+
+      * **env** (*str*) -- environment name.
+
+      * **df1** (*DataFrame**, **optional*) -- input dataframe.
+        Defaults to None.
+
+      * **inp** (*str**, **optional*) -- input path. Defaults to
+        'INPUT'.
+
+      * **input_type** (*str**, **optional*) -- input type. Defaults
+        to 'df'.
+
+      * **output_type** (*str**, **optional*) -- output type. Defaults
+        to 'path'.
+
+      * **tmp_infn** (*str**, **optional*) -- temporary input file.
+        Defaults to 'in.txt'.
+
+      * **tmp_outfn** (*str**, **optional*) -- temporary output file..
+        Defaults to 'out.txt'.
+
+      * **outp** (*_type_**, **optional*) -- output path. Defaults to
+        None.
+
+      * **force** (*bool**, **optional*) -- force. Defaults to False.
+
+      * **test** (*bool**, **optional*) -- test. Defaults to False.
+
+   Returns:
+      output of the *subprocess.call* function.
+
+   Return type:
+      output
 
 
 roux.lib.text module
 ====================
 
-roux.lib.text.get_header(path, comment='#', lineno=None)
+roux.lib.text.cat(ps, outp)
 
-roux.lib.text.pdf_to_text(pdf_path, pages=None)
+   Concatenate text files.
 
-   This function extracts text from pdf file and return text as
-   string. :param pdf_path: path to pdf file. :return: text string
-   containing text of pdf.
+   Parameters:
+      * **ps** (*list*) -- list of paths.
+
+      * **outp** (*str*) -- output path.
+
+   Returns:
+      output path.
+
+   Return type:
+      outp (str)
+
+roux.lib.text.get_header(path: str, comment='#', lineno=None)
+
+   Get the header of a file.
+
+   Parameters:
+      * **path** (*str*) -- path.
+
+      * **comment** (*str*) -- comment identifier.
+
+      * **lineno** (*int*) -- line numbers upto.
+
+   Returns:
+      header.
+
+   Return type:
+      lines (list)
 
 roux.lib.text.read(p)
 
+   Read a file.
+
+   Parameters:
+      **p** (*str*) -- path.
+
+   Returns:
+      contents.
+
+   Return type:
+      s (str)
+
 roux.lib.text.read_lines(p)
+
+   Read the lines in the file.
+
+   Parameters:
+      **p** (*str*) -- path.
+
+   Returns:
+      list.
+
+   Return type:
+      l (list)
 
 
 Module contents
@@ -1096,131 +3250,918 @@ class roux.lib.rd(pandas_obj)
 
    Bases: "object"
 
-   agg_bools(*args, **kwargs)
+   *roux-dataframe* (*.rd*) extension.
 
-   aggcol_by_qbins(*args, **kwargs)
+   agg_bools(cols)
 
-   apply_as_map(*args, **kwargs)
+      Bools to columns. Reverse of one-hot encoder (*get_dummies*).
 
-   assert_dense(*args, **kwargs)
+      Parameters:
+         * **df1** (*DataFrame*) -- input dataframe.
 
-   boolean_to_ranges(*args, **kwargs)
+         * **cols** (*list*) -- columns.
 
-   check_duplicated(*args, **kwargs)
+      Returns:
+         output series.
 
-   check_inflation(*args, **kwargs)
+      Return type:
+         ds (Series)
 
-   check_intersections(*args, **kwargs)
+   assert_dense(subset=None, duplicates=True, na=True, message=None)
 
-   check_mappings(*args, **kwargs)
+      Alias of *validate_dense*.
 
-   check_na(*args, **kwargs)
+      -[ Notes ]-
 
-   check_na_percentage(*args, **kwargs)
+      to be deprecated in future releases.
 
-   check_nunique(*args, **kwargs)
+   assert_no_dups(subset=None)
 
-   clean(*args, **kwargs)
+      Assert that no duplicates
 
-   clean_columns(*args, **kwargs)
+   assert_no_na(subset=None)
 
-   clean_compress(*args, **kwargs)
+      Assert that no missing values in columns.
 
-   colobj2str(*args, **kwargs)
+      Parameters:
+         * **df** (*DataFrame*) -- input dataframe.
 
-   column_suffixes2multiindex(*args, **kwargs)
+         * **subset** (*list*) -- list of columns.
 
-   compress(*args, **kwargs)
+         * **perc** (*bool*) -- output percentages.
 
-   dfmap2symmcolidx(*args, **kwargs)
+      Returns:
+         output stats.
 
-   drop_constants(*args, **kwargs)
+      Return type:
+         ds (Series)
 
-   drop_inflates(*args, **kwargs)
+   check_duplicated(subset=None, perc=False)
 
-   drop_levelcol(*args, **kwargs)
+      Check duplicates (alias of *check_dups*)
 
-   drop_unnamedcol(*args, **kwargs)
+   check_dups(subset=None, perc=False)
 
-   dropby_patterns(*args, **kwargs)
+      Check duplicates.
 
-   dropna_by_subset(*args, **kwargs)
+      Parameters:
+         * **df** (*DataFrame*) -- input dataframe.
 
-   fill_diagonal(*args, **kwargs)
+         * **subset** (*list*) -- list of columns.
 
-   fill_symmetricdf_across_diagonal(*args, **kwargs)
+         * **perc** (*bool*) -- output percentages.
 
-   fill_symmetricdf_indices(*args, **kwargs)
+      Returns:
+         output stats.
 
-   filter_rows(*args, **kwargs)
+      Return type:
+         ds (Series)
 
-   filterby_mappings(*args, **kwargs)
+   check_inflation(subset=None)
 
-   flatten_columns(*args, **kwargs)
+      Occurances of values in columns.
 
-   get_bools(*args, **kwargs)
+      Parameters:
+         * **df** (*DataFrame*) -- input dataframe.
 
-   get_chunks(*args, **kwargs)
+         * **subset** (*list*) -- list of columns.
 
-   get_colsubset2stats(*args, **kwargs)
+      Returns:
+         output stats.
 
-   get_constants(*args, **kwargs)
+      Return type:
+         ds (Series)
 
-   get_diagonalvals(*args, **kwargs)
+   check_intersections(colindex=None, colgroupby=None, plot=False, **kws_plot)
 
-   get_groupby_columns(*args, **kwargs)
+      Check intersections. Linear dataframe to is converted to a
+      binary map and then to a series using *groupby*.
 
-   get_intersectionsbysubsets(*args, **kwargs)
+      Parameters:
+         * **df** (*DataFrame*) -- input dataframe.
 
-   get_mappings(*args, **kwargs)
+         * **colindex** (*str*) -- name of the index column.
 
-   get_name(*args, **kwargs)
+         * **colgroupby** (*str*) -- name of the groupby column.
 
-   get_offdiagonal_values(*args, **kwargs)
+         * **plot** (*bool*) -- plot or not.
 
-   groupby_filter_fast(*args, **kwargs)
+      Returns:
+         output Series.
 
-   groupby_sort_values(*args, **kwargs)
+      Return type:
+         ds1 (Series)
 
-   lower_columns(*args, **kwargs)
+      Keyword Arguments:
+         **kws_plot** (*dict*) -- parameters provided to the plotting
+         function.
 
-   make_ids(*args, **kwargs)
+   check_mappings(subset=None, out='full')
 
-   make_ids_sorted(*args, **kwargs)
+      Mapping between items in two columns.
 
-   map_ids(*args, **kwargs)
+      Parameters:
+         * **df** (*DataFrame*) -- input dataframe.
 
-   melt_paired(*args, **kwargs)
+         * **subset** (*list*) -- list of columns.
 
-   merge_paired(*args, **kwargs)
+         * **out** (*str*) -- format of the output.
 
-   ranges_to_boolean(*args, **kwargs)
+      Returns:
+         output stats.
 
-   renameby_replace(*args, **kwargs)
+      Return type:
+         ds (Series)
 
-   reverse_ids(*args, **kwargs)
+   check_na(subset=None, perc=False)
 
-   sort_columns_by_values(*args, **kwargs)
+      Number/percentage of missing values in columns.
 
-   sort_valuesby_list(*args, **kwargs)
+      Parameters:
+         * **df** (*DataFrame*) -- input dataframe.
 
-   split_ids(*args, **kwargs)
+         * **subset** (*list*) -- list of columns.
 
-   split_rows(*args, **kwargs)
+         * **perc** (*bool*) -- output percentages.
 
-   subset_cols_by_cutoffs(*args, **kwargs)
+      Returns:
+         output stats.
 
-   swap_paired_cols(*args, **kwargs)
+      Return type:
+         ds (Series)
 
-   to_dict(*args, **kwargs)
+   check_nunique(subset=None, perc=False)
 
-   to_map_binary(*args, **kwargs)
+      Number/percentage of unique values in columns.
 
-   validate_dense(*args, **kwargs)
+      Parameters:
+         * **df** (*DataFrame*) -- input dataframe.
+
+         * **subset** (*list*) -- list of columns.
+
+         * **perc** (*bool*) -- output percentages.
+
+      Returns:
+         output stats.
+
+      Return type:
+         ds (Series)
+
+   clean(cols=[], drop_constants=False, drop_unnamed=True, verb=True)
+
+      Deletes potentially temporary columns.
+
+      Steps:
+         1. Strip flanking white-spaces.
+
+         2. Lower-case letters.
+
+      Parameters:
+         * **df** (*DataFrame*) -- input dataframe.
+
+         * **drop_constants** (*bool*) -- whether to delete the
+           columns with a single unique value.
+
+         * **drop_unnamed** (*bool*) -- whether to delete the columns
+           with 'Unnamed' prefix.
+
+         * **verb** (*bool*) -- verbose.
+
+      Returns:
+         output dataframe.
+
+      Return type:
+         df (DataFrame)
+
+   clean_columns()
+
+      Standardise columns.
+
+      Steps:
+         1. Strip flanking white-spaces.
+
+         2. Lower-case letters.
+
+      Parameters:
+         **df** (*DataFrame*) -- input dataframe.
+
+      Returns:
+         output dataframe.
+
+      Return type:
+         df (DataFrame)
+
+   clean_compress(kws_compress={}, **kws_clean)
+
+      *clean* and *compress* the dataframe.
+
+      Parameters:
+         * **df** (*DataFrame*) -- input dataframe.
+
+         * **kws_compress** (*int*) -- keyword arguments for the
+           *compress* function.
+
+         * **test** (*bool*) -- verbose.
+
+      Keyword Arguments:
+         **kws_clean** (*dict*) -- parameters provided to *clean*
+         function.
+
+      Returns:
+         output dataframe.
+
+      Return type:
+         df1 (DataFrame)
+
+      See also: *clean* *compress*
+
+   compress(coff_categories=20, test=False)
+
+      Compress the dataframe by converting columns containing
+      strings/objects to categorical.
+
+      Parameters:
+         * **df1** (*DataFrame*) -- input dataframe.
+
+         * **coff_categories** (*int*) -- if the number of unique
+           values are less than cutoff the it will be converted to
+           categories.
+
+         * **test** (*bool*) -- verbose.
+
+      Returns:
+         output dataframe.
+
+      Return type:
+         df1 (DataFrame)
+
+   drop_constants()
+
+      Deletes columns with a single unique value.
+
+      Parameters:
+         **df** (*DataFrame*) -- input dataframe.
+
+      Returns:
+         output dataframe.
+
+      Return type:
+         df (DataFrame)
+
+   drop_inflates(col, cols_index, test=False)
+
+      Deletes columns with high number of duplicates.
+
+      Parameters:
+         * **df1** (*DataFrame*) -- input dataframe.
+
+         * **col** (*str*) -- column with values.
+
+         * **cols_index** (*list*) -- index columns.
+
+         * **test** (*bool*) -- verbose.
+
+      Returns:
+         output dataframe.
+
+      Return type:
+         df1 (DataFrame)
+
+      -[ Notes ]-
+
+      Under development.
+
+   drop_levelcol()
+
+      Deletes the potentially temporary columns names with "level"
+      prefix.
+
+      Parameters:
+         **df** (*DataFrame*) -- input dataframe.
+
+      Returns:
+         output dataframe.
+
+      Return type:
+         df (DataFrame)
+
+   drop_unnamedcol()
+
+      Deletes the columns with "Unnamed" prefix.
+
+      Parameters:
+         **df** (*DataFrame*) -- input dataframe.
+
+      Returns:
+         output dataframe.
+
+      Return type:
+         df (DataFrame)
+
+   dropby_patterns(l1, test=False)
+
+      Deletes columns containing substrings i.e. patterns.
+
+      Parameters:
+         * **df1** (*DataFrame*) -- input dataframe.
+
+         * **l1** (*list*) -- list of substrings.
+
+         * **test** (*bool*) -- verbose.
+
+      Returns:
+         output dataframe.
+
+      Return type:
+         df1 (DataFrame)
+
+   filter_rows(d, sign='==', logic='and', drop_constants=False, test=False, verb=True)
+
+      Filter rows using a dictionary.
+
+      Parameters:
+         * **df** (*DataFrame*) -- input dataframe.
+
+         * **d** (*dict*) -- dictionary.
+
+         * **sign** (*str*) -- condition within mappings ('==').
+
+         * **logic** (*str*) -- condition between mappings ('and').
+
+         * **drop_constants** (*bool*) -- to drop the columns with
+           single unique value (False).
+
+         * **test** (*bool*) -- testing (False).
+
+         * **verb** (*bool*) -- more verbose (True).
+
+      Returns:
+         output dataframe.
+
+      Return type:
+         df (DataFrame)
+
+   flatten_columns(**kws)
+
+      Multi-index columns to single-level.
+
+      Parameters:
+         **df** (*DataFrame*) -- input dataframe.
+
+      Returns:
+         output dataframe.
+
+      Return type:
+         df (DataFrame)
+
+      Keyword Arguments:
+         **kws** (*dict*) -- parameters provided to *coltuples2str*
+         function.
+
+   get_bools(cols, drop=False)
+
+      Columns to bools. One-hot-encoder (*get_dummies*).
+
+      Parameters:
+         * **df** (*DataFrame*) -- input dataframe.
+
+         * **cols** (*list*) -- columns to encode.
+
+         * **drop** (*bool*) -- drop the *cols* (False).
+
+      Returns:
+         output dataframe.
+
+      Return type:
+         df (DataFrame)
+
+   get_chunks(colindex, colvalue, bins=None, value='right')
+
+      Get chunks of a dataframe.
+
+      Parameters:
+         * **df1** (*DataFrame*) -- input dataframe.
+
+         * **colindex** (*str*) -- name of the index column.
+
+         * **colvalue** (*str*) -- name of the column containing
+           values [0-100]
+
+         * **bins** (*int*) -- number of bins.
+
+         * **value** (*str*) -- value to use as the name of the chunk
+           ('right').
+
+      Returns:
+         output series.
+
+      Return type:
+         ds (Series)
+
+   get_constants()
+
+      Get the columns with a single unique value.
+
+      Parameters:
+         **df1** (*DataFrame*) -- input dataframe.
+
+      Returns:
+         list of columns.
+
+      Return type:
+         columns (list)
+
+   get_groupby_columns()
+
+      Get the columns supplied to *groupby*.
+
+      Parameters:
+         **df** (*DataFrame*) -- input dataframe.
+
+      Returns:
+         list of columns.
+
+      Return type:
+         columns (list)
+
+   get_mappings(subset=None, keep='1:1', clean=False, cols=None)
+
+      Classify the mapapping between items in two columns.
+
+      Parameters:
+         * **df1** (*DataFrame*) -- input dataframe.
+
+         * **subset** (*list*) -- list of columns.
+
+         * **keep** (*str*) -- type of mapping (1:1|1:m|m:1).
+
+         * **clean** (*bool*) -- whether remove temporary columns.
+
+         * **cols** (*list*) -- alias of *subset*.
+
+      Returns:
+         output dataframe.
+
+      Return type:
+         df (DataFrame)
+
+   get_name(cols=None, coff=2, out=None)
+
+      Gets the name of the dataframe.
+
+      Especially useful within *groupby`+`pandarellel* context.
+
+      Parameters:
+         * **df1** (*DataFrame*) -- input dataframe.
+
+         * **cols** (*list*) -- list groupby columns.
+
+         * **coff** (*int*) -- cutoff of unique values to infer the
+           name.
+
+         * **out** (*str*) -- format of the output (list|not).
+
+      Returns:
+         name of the dataframe.
+
+      Return type:
+         name (tuple|str|list)
+
+   groupby_filter_fast(col, fun, how, coff)
+
+      Groupby and filter fast.
+
+      Parameters:
+         * **df1** (*DataFrame*) -- input dataframe.
+
+         * **col** (*str*) -- column name.
+
+         * **fun** (*object*) -- function to filter with.
+
+         * **how** (*str*) -- greater or less than *coff* (>|<).
+
+         * **coff** (*float*) -- cut-off.
+
+      Returns:
+         output dataframe.
+
+      Return type:
+         df1 (DataFrame)
+
+   groupby_sort_values(col_groupby, col_sortby, subset=None, col_subset=None, func='mean', ascending=True)
+
+      Sort groups.
+
+      Parameters:
+         * **df** (*DataFrame*) -- input dataframe.
+
+         * **col_groupby** (*str**|**list*) -- column/s to groupby
+           with.
+
+         * **col_sortby** (*str**|**list*) -- column/s to sort values
+           with.
+
+         * **subset** (*list*) -- columns (None).
+
+         * **col_subset** (*str*) -- column containing the subset
+           (None).
+
+         * **func** (*str*) -- aggregate function, provided to numpy
+           ('mean').
+
+         * **ascending** (*bool*) -- sort values ascending (True).
+
+      Returns:
+         output dataframe.
+
+      Return type:
+         df (DataFrame)
+
+   lower_columns()
+
+      Column names of the dataframe to lower-case letters.
+
+      Parameters:
+         **df** (*DataFrame*) -- input dataframe.
+
+      Returns:
+         output dataframe.
+
+      Return type:
+         df (DataFrame)
+
+   make_ids(cols, ids_have_equal_length, sep='--', sort=False)
+
+      Make ids by joining string ids in more than one columns.
+
+      Parameters:
+         * **df** (*DataFrame*) -- input dataframe.
+
+         * **cols** (*list*) -- columns.
+
+         * **ids_have_equal_length** (*bool*) -- ids have equal
+           length, if True faster processing.
+
+         * **sep** (*str*) -- separator between the ids ('--').
+
+         * **sort** (*bool*) -- sort the ids before joining (False).
+
+      Returns:
+         output series.
+
+      Return type:
+         ds (Series)
+
+   make_ids_sorted(cols, ids_have_equal_length, sep='--')
+
+      Make sorted ids by joining string ids in more than one columns.
+
+      Parameters:
+         * **df** (*DataFrame*) -- input dataframe.
+
+         * **cols** (*list*) -- columns.
+
+         * **ids_have_equal_length** (*bool*) -- ids have equal
+           length, if True faster processing.
+
+         * **sep** (*str*) -- separator between the ids ('--').
+
+      Returns:
+         output series.
+
+      Return type:
+         ds (Series)
+
+   melt_paired(cols_index=None, suffixes=None, cols_value=None)
+
+      Melt a paired dataframe.
+
+      Parameters:
+         * **df** (*DataFrame*) -- input dataframe.
+
+         * **cols_index** (*list*) -- paired index columns (None).
+
+         * **suffixes** (*list*) -- paired suffixes (None).
+
+         * **cols_value** (*list*) -- names of the columns containing
+           the values (None).
+
+      -[ Notes ]-
+
+      Partial melt melts selected columns *cols_value*.
+
+      -[ Examples ]-
+
+      Paired parameters:
+         cols_value=['value1','value2'], suffixes=['gene1','gene2'],
+
+   merge_paired(df2, left_ons, right_on, common=[], right_ons_common=[], how='inner', validates=['1:1', '1:1'], suffixes=None, test=False, verb=True, **kws)
+
+      Merge uppaired dataframes to a paired dataframe.
+
+      Parameters:
+         * **df1** (*DataFrame*) -- paired dataframe.
+
+         * **df2** (*DataFrame*) -- unpaired dataframe.
+
+         * **left_ons** (*list*) -- columns of the *df1* (suffixed).
+
+         * **right_on** (*str**|**list*) -- column/s of the *df2* (to
+           be suffixed).
+
+         * **common** (*str**|**list*) -- common column/s between
+           *df1* and *df2* (not suffixed).
+
+         * **right_ons_common** (*str**|**list*) -- common column/s
+           between *df2* to be used for merging (not to be suffixed).
+
+         * **how** (*str*) -- method of merging ('inner').
+
+         * **validates** (*list*) -- validate mappings for the 1st
+           mapping between *df1* and *df2* and 2nd one between
+           *df1+df2* and *df2* (['1:1','1:1']).
+
+         * **suffixes** (*list*) -- suffixes to be used (None).
+
+         * **test** (*bool*) -- testing (False).
+
+         * **verb** (*bool*) -- verbose (True).
+
+      Keyword Parameters:
+         kws (dict): parameters provided to *merge*.
+
+      Returns:
+         output dataframe.
+
+      Return type:
+         df (DataFrame)
+
+      -[ Examples ]-
+
+      Parameters:
+         how='inner', left_ons=['gene id gene1','gene id gene2'], #
+         suffixed common='sample id', # not suffixed right_on='gene
+         id', # to be suffixed right_ons_common=[], # not to be
+         suffixed
+
+   renameby_replace(replaces, ignore=True, **kws)
+
+      Rename columns by replacing sub-strings.
+
+      Parameters:
+         * **df** (*DataFrame*) -- input dataframe.
+
+         * **replaces** (*dict**|**list*) -- from->to format or list
+           containing substrings to remove.
+
+         * **ignore** (*bool*) -- if True, not validate the successful
+           replacements.
+
+      Returns:
+         output dataframe.
+
+      Return type:
+         df (DataFrame)
+
+      Keyword Arguments:
+         **kws** (*dict*) -- parameters provided to *replacemany*
+         function.
+
+   sort_columns_by_values(cols_sortby=['mutation gene1', 'mutation gene2'], suffixes=['gene1', 'gene2'], clean=False)
+
+      Sort the values in columns in ascending order.
+
+      Parameters:
+         * **df** (*DataFrame*) -- input dataframe.
+
+         * **cols_sortby** (*list*) -- (['mutation gene1','mutation
+           gene2'])
+
+         * **suffixes** (*list*) -- suffixes, without no spaces.
+           (['gene1','gene2'])
+
+      Returns:
+         output dataframe.
+
+      Return type:
+         df (DataFrame)
+
+      -[ Notes ]-
+
+      In the output dataframe, *sorted* means values are sorted
+      because gene1>gene2.
+
+   sort_valuesby_list(by, cats, **kws)
+
+      Sort dataframe by custom order of items in a column.
+
+      Parameters:
+         * **df1** (*DataFrame*) -- input dataframe.
+
+         * **by** (*str*) -- column.
+
+         * **cats** (*list*) -- ordered list of items.
+
+      Keyword parameters:
+         kws (dict): parameters provided to *sort_values*.
+
+      Returns:
+         output dataframe.
+
+      Return type:
+         df (DataFrame)
+
+   split_ids(col, sep='--', prefix=None)
+
+      Split joined ids to individual ones.
+
+      Parameters:
+         * **df1** (*DataFrame*) -- input dataframe.
+
+         * **col** (*str*) -- column containing the joined ids.
+
+         * **sep** (*str*) -- separator within the joined ids ('--').
+
+         * **prefix** (*str*) -- prefix of the individual ids (None).
+
+      Returns:
+         output dataframe.
+
+      Return type:
+         df1 (DataFrame)
+
+   swap_paired_cols(suffixes=['gene1', 'gene2'])
+
+      Swap suffixes of paired columns.
+
+      Parameters:
+         * **df** (*DataFrame*) -- input dataframe.
+
+         * **suffixes** (*list*) -- suffixes.
+
+      Returns:
+         output dataframe.
+
+      Return type:
+         df (DataFrame)
+
+   to_boolean()
+
+      Boolean from ranges.
+
+      Parameters:
+         **df1** (*DataFrame*) -- input dataframe.
+
+      Returns:
+         output series.
+
+      Return type:
+         ds (Series)
+
+   to_dict(cols, drop_duplicates=False)
+
+      DataFrame to dictionary.
+
+      Parameters:
+         * **df** (*DataFrame*) -- input dataframe.
+
+         * **cols** (*list*) -- list of two columns: 1st contains keys
+           and second contains value.
+
+         * **drop_duplicates** -- whether to drop the duplicate values
+           (False).
+
+      Returns:
+         output dictionary.
+
+      Return type:
+         d (dict)
+
+   to_map_binary(colgroupby=None, colvalue=None)
+
+      Convert linear mappings to a binary map
+
+      Parameters:
+         * **df** (*DataFrame*) -- input dataframe.
+
+         * **colgroupby** (*str*) -- name of the column for groupby.
+
+         * **colvalue** (*str*) -- name of the column containing
+           values.
+
+      Returns:
+         output dataframe.
+
+      Return type:
+         df1 (DataFrame)
+
+   to_multiindex_columns(suffixes, test=False)
+
+      Single level columns to multiindex.
+
+      Parameters:
+         * **df** (*DataFrame*) -- input dataframe.
+
+         * **suffixes** (*list*) -- list of suffixes.
+
+         * **test** (*bool*) -- verbose (False).
+
+      Returns:
+         output dataframe.
+
+      Return type:
+         df (DataFrame)
+
+   to_ranges(colindex, colbool, sort=True)
+
+      Ranges from boolean columns.
+
+      Parameters:
+         * **df1** (*DataFrame*) -- input dataframe.
+
+         * **colindex** (*str*) -- column containing index items.
+
+         * **colbool** (*str*) -- column containing boolean values.
+
+         * **sort** (*bool*) -- sort the dataframe (True).
+
+      Returns:
+         output dataframe.
+
+      Return type:
+         df1 (DataFrame)
+
+   validate_1_1_mappings(subset=None)
+
+      Validate that the papping between items in two columns is 1:1.
+
+      Parameters:
+         * **df** (*DataFrame*) -- input dataframe.
+
+         * **subset** (*list*) -- list of columns.
+
+         * **out** (*str*) -- format of the output.
+
+   validate_dense(subset=None, duplicates=True, na=True, message=None)
+
+      Validate no missing values and no duplicates in the dataframe.
+
+      Parameters:
+         * **df01** (*DataFrame*) -- input dataframe.
+
+         * **subset** (*list*) -- list of columns.
+
+         * **duplicates** (*bool*) -- whether to check duplicates.
+
+         * **na** (*bool*) -- whether to check na.
+
+         * **message** (*str*) -- error message
+
+   validate_no_duplicates(subset=None)
+
+      Validate that no duplicates (alias of *validate_no_dups*)
+
+   validate_no_dups(subset=None)
+
+      Validate that no duplicates.
+
+      Parameters:
+         * **df** (*DataFrame*) -- input dataframe.
+
+         * **subset** (*list*) -- list of columns.
+
+   validate_no_na(subset=None)
+
+      Validate no missing values in columns.
+
+      Parameters:
+         * **df** (*DataFrame*) -- input dataframe.
+
+         * **subset** (*list*) -- list of columns.
+
+         * **perc** (*bool*) -- output percentages.
+
+      Returns:
+         output stats.
+
+      Return type:
+         ds (Series)
 
 roux.lib.to_class(cls)
 
-   Ref:
+   Get the decorator to attach functions.
+
+   Parameters:
+      **cls** (*class*) -- class object.
+
+   Returns:
+      decorator object.
+
+   Return type:
+      decorator (decorator)
+
+   -[ References ]-
+
    https://gist.github.com/mgarod/09aa9c3d8a52a980bd4d738e52e5b97a
 
 roux.lib.to_rd(func)

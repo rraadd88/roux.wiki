@@ -33,7 +33,7 @@ roux.workflow.io.get_lines(p, keep_comments=True)
 
 roux.workflow.io.import_from_file(pyp)
 
-roux.workflow.io.make_symlinks(d1, d2, project_path, test=False)
+roux.workflow.io.make_symlinks(d1, d2, project_path, data=True, test=False)
 
    Params d1:
       *project name* to *repo name*
@@ -51,6 +51,8 @@ roux.workflow.io.read_nb_md(p)
 roux.workflow.io.to_info(p='*_*_v*.ipynb', outp='README.md')
 
 roux.workflow.io.to_py(notebookp, pyp=None, force=False, **kws_get_lines)
+
+roux.workflow.io.to_workflow(df2, workflowp, s4='    ')
 
 
 roux.workflow.knit module

@@ -9,7 +9,9 @@ Submodules
 roux.query.biomart module
 =========================
 
-roux.query.biomart.query(release, attributes=None, filters=None, databasep='data/database', dataset_name='hsapiens_gene_ensembl', force=False, **kws_query)
+roux.query.biomart.get_ensembl_dataset_name(x)
+
+roux.query.biomart.query(species, release, attributes=None, filters=None, databasep='data/database', dataset_name=None, force=False, **kws_query)
 
       filters={
          # REMOVE: mitochondria/sex chr
@@ -84,7 +86,7 @@ roux.query.ensembl.map_ids(srcp, dbp, ids, release=75, release_to=100, species='
 
 roux.query.ensembl.map_ids_(ids, df00, release, release_to)
 
-roux.query.ensembl.pid2domains(x, release, outd='data/database', force=False)
+roux.query.ensembl.pid2domains(x, release, species='homo_sapiens', outd='data/database', force=False)
 
 roux.query.ensembl.pid2prtseq(id, ensembl, length=False)
 
@@ -96,7 +98,7 @@ roux.query.ensembl.pid2tid(protein_id, ensembl)
    from pyensembl import EnsemblRelease ensembl
    EnsemblRelease(release=100)
 
-roux.query.ensembl.proteinid2domains(x, release, outd='data/database', force=False)
+roux.query.ensembl.proteinid2domains(x, release, species='homo_sapiens', outd='data/database', force=False)
 
 roux.query.ensembl.read_idmapper_output(outp)
 

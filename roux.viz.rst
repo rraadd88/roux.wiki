@@ -37,7 +37,7 @@ roux.viz.annot.annot_heatmap_text(ax, dannot, xoff=0, yoff=0, kws_text={}, annot
 
 roux.viz.annot.annot_many(ax, df, axis2col, colannot, colcolor=None, color_annot='k', color_line='gray', axis2cutoffs={'x': None, 'y': None}, xoff_bend=0.1, xoff_annot=0.05, off_axes=1, test=False)
 
-roux.viz.annot.annot_side(ax, df1, colx, coly, cols, loc='right', annot_count_max=5, offx3=0.15, offymin=0.1, offymax=0.9, break_pt=25, length_axhline=3, zorder=1, color='gray', kws_line={}, **kws_text)
+roux.viz.annot.annot_side(ax, df1, colx, coly, cols, loc='right', annot_count_max=5, invert_xaxis=False, offx3=0.15, offymin=0.1, offymax=0.9, break_pt=25, length_axhline=3, zorder=1, color='gray', kws_line={}, **kws_text)
 
 roux.viz.annot.annot_subsets(dplot, colx, colsubsets, off_ylim=1.2, params_scatter={'alpha': 0.1, 'marker': '|', 'zorder': 2}, cmap='tab10', ax=None)
 
@@ -45,21 +45,26 @@ roux.viz.annot.confidence_ellipse(x, y, ax, n_std=3.0, facecolor='none', **kwarg
 
    Create a plot of the covariance confidence ellipse of *x* and *y*.
 
-   x, y : array-like, shape (n, )
-      Input data.
+   Parameters:
+      * **x** (*array-like**, **shape** (**n**, **)*) -- Input data.
 
-   ax : matplotlib.axes.Axes
-      The axes object to draw the ellipse into.
+      * **y** (*array-like**, **shape** (**n**, **)*) -- Input data.
 
-   n_std : float
-      The number of standard deviations to determine the ellipse's
-      radiuses.
+      * **ax** (*matplotlib.axes.Axes*) -- The axes object to draw the
+        ellipse into.
 
-   >>**<<kwargs
-      Forwarded to *~matplotlib.patches.Ellipse*
+      * **n_std** (*float*) -- The number of standard deviations to
+        determine the ellipse's radiuses.
 
-   matplotlib.patches.Ellipse Ref: 1. https://matplotlib.org/devdocs/
-   gallery/statistics/confidence_ellipse.html
+      * ****kwargs** -- Forwarded to *~matplotlib.patches.Ellipse*
+
+   Returns:
+      * *matplotlib.patches.Ellipse*
+
+      * *Ref*
+
+      * **1. https** (*//matplotlib.org/devdocs/gallery/statistics/co
+        nfidence_ellipse.html*)
 
 roux.viz.annot.dfannot2color(df, colannot, cmap='Spectral', renamecol=True, test=False)
 
@@ -150,11 +155,13 @@ roux.viz.ax_.set_legend_custom(ax, legend2param, param='color', lw=1, marker='o'
 
          )
 
-   Ref:  https://matplotlib.org/stable/api/markers_api.html
+   Ref: https://matplotlib.org/stable/api/markers_api.html
    http://www.cis.jhu.edu/~shanest/mpt/js/mathjax/mathjax-
    dev/fonts/Tables/STIX/STIX/All/All.html
 
 roux.viz.ax_.set_legend_lines(ax, legend2param, param='color', lw=1, color='k', params_legend={})
+
+roux.viz.ax_.set_legends_merged(axs)
 
 roux.viz.ax_.set_logo(imp, ax, size=0.5, bbox_to_anchor=None, loc=1, axes_kwargs={'zorder': - 1}, params_imshow={'alpha': 1, 'aspect': 'auto', 'interpolation': 'catrom'}, test=False, force=False)
 
@@ -290,19 +297,15 @@ roux.viz.diff.plot_stats_diff(df2, coly=None, cols_subset=None, colsorty=None, t
 
    TODOs: 1. plot raw data 2. ns on the right
 
-roux.viz.diff.plot_volcano(dplot, colindex, colgroup, x='difference between mean (subset1-subset2)', y='P (MWU test, FDR corrected)', coffs=[0.01, 0.05, 0.2], colns=None, ax=None, filter_rows=None, ylabel='significance\n(-log10(P))', kws_binby_pvalue_coffs={}, out_df=False, title=None, **kws_ax)
-
-   1. create dplot
-
 
 roux.viz.dist module
 ====================
 
 roux.viz.dist.hist_annot(dplot, colx, colssubsets=[], bins=100, subset_unclassified=True, cmap='Reds_r', ylimoff=1.2, ywithinoff=1.2, annotaslegend=True, annotn=True, params_scatter={'alpha': 0.1, 'marker': '|', 'zorder': 2}, xlim=None, ax=None)
 
-roux.viz.dist.plot_dists(df1, x, y, colindex, hue=None, order=None, hue_order=None, kind='box', show_p=True, show_n=True, show_n_prefix='', offx_n=0, xlim=None, offx_pval=0.05, ax=None, **kws)
+roux.viz.dist.plot_dists(df1, x, y, colindex, hue=None, order=None, hue_order=None, kind='box', show_p=True, show_n=True, show_n_prefix='', offx_n=0, xlim=None, offx_pval=0.05, offy_pval=None, saturate_color_alpha=1.5, ax=None, kws_stats={}, **kws)
 
-   TODOs: 1. show n  2. show pval 3. sort
+   TODOs: 1. show n 2. show pval 3. sort
 
 roux.viz.dist.plot_gaussianmixture(g, x, n_clusters=2, ax=None, test=False)
 
@@ -353,7 +356,7 @@ roux.viz.figure.savelegend(plotp, legend, expand=[- 5, - 5, 5, 5], **kws_savefig
 
 roux.viz.figure.scatter_overlap(ax, funs)
 
-roux.viz.figure.to_plot(plotp, df1=None, kws_plot={}, logp='log_notebook.log', sep='# plot', validate=False, force=True, test=False, **kws)
+roux.viz.figure.to_plot(plotp, df1=None, kws_plot={}, logp='log_notebook.log', sep='# plot', validate=False, show_path=False, show_path_offy=0, force=True, test=False, **kws)
 
    saveplot( df1=pd.DataFrame(), logp='log_00_metaanalysis.log',
    plotp='plot/schem_organism_phylogeny.svg', sep='# plot',
@@ -398,6 +401,8 @@ roux.viz.line.plot_kinetics(df1, x, y, hue, cmap='Reds_r', ax=None, test=False, 
 
 roux.viz.line.plot_mean_std(df, cols=['mean', 'min', 'max', '50%'], plotp=None)
 
+roux.viz.line.plot_range(df00, colvalue, colindex, k, headsize=15, headcolor='lightgray', ax=None)
+
 roux.viz.line.plot_summarystats(df, cols=['mean', 'min', 'max', '50%'], plotp=None, ax=None, value_name=None)
 
 
@@ -432,7 +437,7 @@ roux.viz.set module
 
 roux.viz.set.plot_bool(df4, xorder, yorder, xticklabel2x, yticklabel2y, xmin_strip, color='#A8A8A8', ax=None, test=False)
 
-roux.viz.set.plot_enrichment(dplot, x, y, s, size=None, color=None, annots_side=5, coff_fdr=None, xlim=None, ax=None, break_pt=25, **kws_set)
+roux.viz.set.plot_enrichment(dplot, x, y, s, size=None, color=None, annots_side=5, coff_fdr=None, xlim=None, xlim_off=0.2, ylim=None, ax=None, break_pt=25, annot_coff_fdr=False, kws_annot={'annot_count_max': 5, 'loc': 'right', 'offx3': 0.15}, **kws_scatter)
 
 roux.viz.set.plot_groups(d2, xticklabel2x, xmin_strip, color='#f55f5f', ax=None, test=False)
 

@@ -1,5 +1,5 @@
-Welcome to rohan's documentation!
-*********************************
+Welcome to roux's documentation!
+********************************
 
 
 Indices and tables

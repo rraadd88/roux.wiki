@@ -25,8 +25,6 @@ Subpackages
 
   * roux.lib.str module
 
-    * "io_strs"
-
   * roux.lib.sys module
 
   * roux.lib.text module
