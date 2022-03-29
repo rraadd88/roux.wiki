@@ -644,7 +644,7 @@ roux.stat.diff.diff(a: float, b: float, absolute=True) -> float
    Return type:
       float
 
-roux.stat.diff.filter_regressions(df1: pandas.core.frame.DataFrame, variable: str, colindex: str, coff_q=0.1, by_covariates=True, coff_p_covariates=0.05, test=False) -> pandas.core.frame.DataFrame
+roux.stat.diff.filter_regressions(df1: pandas.core.frame.DataFrame, variable: str, colindex: str, coff_q: float = 0.1, by_covariates: bool = True, coff_p_covariates: float = 0.05, test: bool = False) -> pandas.core.frame.DataFrame
 
    Filter regression statistics.
 
@@ -716,6 +716,19 @@ roux.stat.diff.get_diff_sorted(a: float, b: float) -> float
 
    Return type:
       float
+
+roux.stat.diff.get_model_summary(model: object) -> pandas.core.frame.DataFrame
+
+   Get model summary.
+
+   Parameters:
+      **model** (*object*) -- model.
+
+   Returns:
+      output.
+
+   Return type:
+      pd.DataFrame
 
 roux.stat.diff.get_pval(df: pandas.core.frame.DataFrame, colvalue='value', colsubset='subset', colvalue_bool=False, colindex=None, subsets=None, test=False, fun=None) -> tuple
 
@@ -980,52 +993,324 @@ roux.stat.diff.get_subset2metrics(df: pandas.core.frame.DataFrame, colvalue: str
    Return type:
       dict
 
+roux.stat.diff.plot_model_sanity(model: object)
+
+   Plot sanity stats.
+
+   Parameters:
+      **model** (*object*) -- model.
+
+roux.stat.diff.plot_residuals_versus_fitted(model: object) -> matplotlib.axes._axes.Axes
+
+   plot Residuals Versus Fitted (RVF).
+
+   Parameters:
+      **model** (*object*) -- model.
+
+   Returns:
+      output.
+
+   Return type:
+      plt.Axes
+
+roux.stat.diff.plot_residuals_versus_groups(model: object) -> matplotlib.axes._axes.Axes
+
+   plot Residuals Versus groups.
+
+   Parameters:
+      **model** (*object*) -- model.
+
+   Returns:
+      output.
+
+   Return type:
+      plt.Axes
+
+roux.stat.diff.run_lr_test(data: pandas.core.frame.DataFrame, formula: str, covariate: str, col_group: str, params_model: dict = {'reml': False}) -> tuple
+
+   Run LR test.
+
+   Parameters:
+      * **data** (*pd.DataFrame*) -- input data.
+
+      * **formula** (*str*) -- formula.
+
+      * **covariate** (*str*) -- covariate.
+
+      * **col_group** (*str*) -- column with the group.
+
+      * **params_model** (*dict**, **optional*) -- parameters of the
+        model. Defaults to {'reml':False}.
+
+   Returns:
+      output tupe (stat, pval,dres).
+
+   Return type:
+      tuple
+
 
 roux.stat.fit module
 ====================
 
-roux.stat.fit.fit_2d_distribution_kde(x, y, bandwidth, xmin=None, xmax=None, xbins=100j, ymin=None, ymax=None, ybins=100j, test=False, **kwargs)
+roux.stat.fit.check_poly_fit(d: pandas.core.frame.DataFrame, xcol: str, ycol: str, degmax: int = 5) -> pandas.core.frame.DataFrame
 
-   Build 2D kernel density estimate (KDE).
+   Check the fit of a polynomial equations.
 
-   ## cut off outliers quantile_coff=0.01 params_grid=merge_dicts([ d
-   f01.loc[:,var2col.values()].quantile(quantile_coff).rename(index=f
-   lip_dict({f"{k}min":var2col[k] for k in var2col})).to_dict(), df01
-   .loc[:,var2col.values()].quantile(1-quantile_coff).rename(index=fl
-   ip_dict({f"{k}max":var2col[k] for k in var2col})).to_dict(),
+   Parameters:
+      * **d** (*pd.DataFrame*) -- input dataframe.
 
-      ])
+      * **xcol** (*str*) -- column containing the x values.
 
-roux.stat.fit.fit_curve_fit(func, xdata=None, ydata=None, bounds=(- inf, inf), test=False, plot=False)
+      * **ycol** (*str*) -- column containing the y values.
 
-roux.stat.fit.fit_gauss_bimodal(data, bins=50, expected=(1, 0.2, 250, 2, 0.2, 125), test=False)
+      * **degmax** (*int**, **optional*) -- degree maximum. Defaults
+        to 5.
 
-roux.stat.fit.fit_gaussian2d(x, y, z, grid=True, grids=20, method='linear', off=0, rescalez=True, test=False)
+   Returns:
+      _description_
 
-roux.stat.fit.fit_power_law(xdata, ydata, yerr=None, pinit=[1.5, - 1.5], axes=None)
+   Return type:
+      pd.DataFrame
 
-roux.stat.fit.get_grid(x, y, z=None, off=0, grids=100, method='linear', test=False, **kws)
+roux.stat.fit.fit_2d_distribution_kde(x: numpy.array, y: numpy.array, bandwidth: float, xmin: Optional[float] = None, xmax: Optional[float] = None, xbins=100j, ymin: Optional[float] = None, ymax: Optional[float] = None, ybins=100j, test=False, **kwargs) -> tuple
+
+   2D kernel density estimate (KDE).
+
+   -[ Notes ]-
+
+   Cut off outliers:
+      quantile_coff=0.01 params_grid=merge_dicts([ df01.loc[:,var2col
+      .values()].quantile(quantile_coff).rename(index=flip_dict({f"{k
+      }min":var2col[k] for k in var2col})).to_dict(), df01.loc[:,var2
+      col.values()].quantile(1-quantile_coff).rename(index=flip_dict(
+      {f"{k}max":var2col[k] for k in var2col})).to_dict(),
+
+         ])
+
+   Parameters:
+      * **x** (*np.array*) -- vector.
+
+      * **y** (*np.array*) -- vector.
+
+      * **bandwidth** (*float*) -- bandwidth
+
+      * **xmin** (*float**, **optional*) -- x minimum. Defaults to
+        None.
+
+      * **xmax** (*float**, **optional*) -- x maximum. Defaults to
+        None.
+
+      * **xbins** (*_type_**, **optional*) -- x bins. Defaults to
+        100j.
+
+      * **ymin** (*float**, **optional*) -- y minimum. Defaults to
+        None.
+
+      * **ymax** (*float**, **optional*) -- y maximum. Defaults to
+        None.
+
+      * **ybins** (*_type_**, **optional*) -- y bins. Defaults to
+        100j.
+
+      * **test** (*bool**, **optional*) -- test. Defaults to False.
+
+   Returns:
+      output.
+
+   Return type:
+      tuple
+
+roux.stat.fit.fit_curve_fit(func, xdata: Optional[numpy.array] = None, ydata: Optional[numpy.array] = None, bounds: tuple = (- inf, inf), test=False, plot=False) -> tuple
+
+   Wrapper around *scipy*'s *curve_fit*.
+
+   Parameters:
+      * **func** (*function*) -- fitting function.
+
+      * **xdata** (*np.array**, **optional*) -- x data. Defaults to
+        None.
+
+      * **ydata** (*np.array**, **optional*) -- y data. Defaults to
+        None.
+
+      * **bounds** (*tuple**, **optional*) -- bounds. Defaults to
+        (-np.inf, np.inf).
+
+      * **test** (*bool**, **optional*) -- test. Defaults to False.
+
+      * **plot** (*bool**, **optional*) -- plot. Defaults to False.
+
+   Returns:
+      output.
+
+   Return type:
+      tuple
+
+roux.stat.fit.fit_gauss_bimodal(data: numpy.array, bins: int = 50, expected: tuple = (1, 0.2, 250, 2, 0.2, 125), test=False) -> tuple
+
+   Fit bimodal gaussian distribution to the data in vector format.
+
+   Parameters:
+      * **data** (*np.array*) -- vector.
+
+      * **bins** (*int**, **optional*) -- bins. Defaults to 50.
+
+      * **expected** (*tuple**, **optional*) -- expected parameters.
+        Defaults to (1,.2,250,2,.2,125).
+
+      * **test** (*bool**, **optional*) -- test. Defaults to False.
+
+   Returns:
+      _description_
+
+   Return type:
+      tuple
+
+   -[ Notes ]-
+
+   Observed better performance with *roux.stat.cluster.cluster_1d*.
+
+roux.stat.fit.fit_gaussian2d(x: numpy.array, y: numpy.array, z: numpy.array, grid=True, grids=20, method='linear', off=0, rescalez=True, test=False) -> tuple
+
+   Fit gaussian 2D.
+
+   Parameters:
+      * **x** (*np.array*) -- vector.
+
+      * **y** (*np.array*) -- vector.
+
+      * **z** (*np.array*) -- vector.
+
+      * **grid** (*bool**, **optional*) -- grid. Defaults to True.
+
+      * **grids** (*int**, **optional*) -- grids. Defaults to 20.
+
+      * **method** (*str**, **optional*) -- method. Defaults to
+        'linear'.
+
+      * **off** (*int**, **optional*) -- offsets. Defaults to 0.
+
+      * **rescalez** (*bool**, **optional*) -- rescalez. Defaults to
+        True.
+
+      * **test** (*bool**, **optional*) -- test. Defaults to False.
+
+   Returns:
+      output.
+
+   Return type:
+      tuple
+
+roux.stat.fit.get_grid(x: numpy.array, y: numpy.array, z: Optional[numpy.array] = None, off: int = 0, grids: int = 100, method='linear', test=False, **kws) -> tuple
+
+   2D grids from 1d data.
+
+   Parameters:
+      * **x** (*np.array*) -- vector.
+
+      * **y** (*np.array*) -- vector.
+
+      * **z** (*np.array**, **optional*) -- vector. Defaults to None.
+
+      * **off** (*int**, **optional*) -- offsets. Defaults to 0.
+
+      * **grids** (*int**, **optional*) -- grids. Defaults to 100.
+
+      * **method** (*str**, **optional*) -- method. Defaults to
+        'linear'.
+
+      * **test** (*bool**, **optional*) -- test. Defaults to False.
+
+   Returns:
+      output.
+
+   Return type:
+      tuple
+
+roux.stat.fit.get_mlr_2_str(df: pandas.core.frame.DataFrame, coly: str, colxs: list) -> str
+
+   Get the result of the multiple linear regression between two
+   variables as a string.
+
+   Parameters:
+      * **df** (*pd.DataFrame*) -- input dataframe.
+
+      * **coly** (*str*) -- column  containing y values.
+
+      * **colxs** (*list*) -- columns containing x values.
+
+   Returns:
+      output.
+
+   Return type:
+      str
+
+roux.stat.fit.mlr_2(df: pandas.core.frame.DataFrame, coly: str, colxs: list) -> tuple
+
+   Multiple linear regression between two variables.
+
+   Parameters:
+      * **df** (*pd.DataFrame*) -- input dataframe.
+
+      * **coly** (*str*) -- column  containing y values.
+
+      * **colxs** (*list*) -- columns containing x values.
+
+   Returns:
+      output.
+
+   Return type:
+      tuple
 
 
 roux.stat.network module
 ========================
 
-roux.stat.network.get_subgraphs(df1, source='gene1 id', target='gene2 id')
+roux.stat.network.get_subgraphs(df1: pandas.core.frame.DataFrame, source: str, target: str) -> pandas.core.frame.DataFrame
+
+   Subgraphs from the the edge list.
+
+   Parameters:
+      * **df1** (*pd.DataFrame*) -- input dataframe containing edge-
+        list.
+
+      * **source** (*str*) -- source node.
+
+      * **target** (*str*) -- taget node.
+
+   Returns:
+      output.
+
+   Return type:
+      pd.DataFrame
 
 
 roux.stat.norm module
 =====================
 
-roux.stat.norm.get_zscore_robust(x, median, mad)
+roux.stat.norm.norm_by_gaussian_kde(values: numpy.array) -> numpy.array
 
-roux.stat.norm.norm_by_gaussian_kde(values)
+   Normalise matrix by gaussian KDE.
 
-   source: https://github.com/saezlab/protein_attenuation/blob/6c1e81
-   af37d72ef09835ee287f63b000c7c6663c/src/protein_attenuation/utils.py
+   Parameters:
+      **values** (*np.array*) -- input matrix.
 
-roux.stat.norm.norm_by_quantile(X)
+   Returns:
+      output matrix.
+
+   Return type:
+      np.array
+
+   -[ References ]-
+
+   https://github.com/saezlab/protein_attenuation/blob/6c1e81af37d72e
+   f09835ee287f63b000c7c6663c/src/protein_attenuation/utils.py
+
+roux.stat.norm.norm_by_quantile(X: numpy.array) -> numpy.array
 
    Normalize the columns of X to each have the same distribution.
+
+   -[ Notes ]-
 
    Given an expression matrix (microarray data, read counts, etc) of M
    genes by N samples, quantile normalization ensures all samples have
@@ -1036,36 +1321,115 @@ roux.stat.norm.norm_by_quantile(X)
    the average column.
 
    Parameters:
-      **X** (*2D array of float**, **shape** (**M**, **N**)*) -- The
-      input data, with M rows (genes/features) and N columns
-      (samples).
+      **X** -- 2D array of float, shape (M, N). The input data, with M
+      rows (genes/features) and N columns (samples).
 
    Returns:
-      **Xn** -- The normalized data.
+      2D array of float, shape (M, N). The normalized data.
 
    Return type:
-      2D array of float, shape (M, N)
+      Xn
 
-roux.stat.norm.quantile_norm(X)
+roux.stat.norm.zscore(df, cols: Optional[list] = None)
 
-   alias
+   Z-score.
 
-roux.stat.norm.zscore(ds)
+   Parameters:
+      **ds** (*pd.Series*) -- input vector.
 
-roux.stat.norm.zscore_cols(df, cols=None)
+   Returns:
+      output vector.
 
-roux.stat.norm.zscore_robust(a)
+   Return type:
+      pd.Series
 
-   Example: t = sc.stats.norm.rvs(size=100, scale=1,
-   random_state=123456) plt.hist(t,bins=40)
-   plt.hist(apply_zscore_robust(t),bins=40)
+roux.stat.norm.zscore_robust(a: numpy.array) -> numpy.array
+
+   Robust Z-score.
+
+   Parameters:
+      **a** (*np.array*) -- input data.
+
+   Returns:
+      output.
+
+   Return type:
+      np.array
+
+   -[ Example ]-
+
+   t = sc.stats.norm.rvs(size=100, scale=1, random_state=123456)
+   plt.hist(t,bins=40) plt.hist(apply_zscore_robust(t),bins=40)
    print(np.median(t),np.median(apply_zscore_robust(t)))
 
 
 roux.stat.paired module
 =======================
 
-roux.stat.paired.get_stats_paired(df1, cols, input_logscale, prefix=None, drop_cols=False, unidirectional_stats=['min', 'max'], fast=False)
+roux.stat.paired.get_paired_sets_stats(l1: list, l2: list) -> list
+
+   Paired stats comparing two sets.
+
+   Parameters:
+      * **l1** (*list*) -- set #1.
+
+      * **l2** (*list*) -- set #2
+
+   Returns:
+      tuple (overlap, intersection, union, ratio).
+
+   Return type:
+      list
+
+roux.stat.paired.get_stats_paired(df1: pandas.core.frame.DataFrame, cols: list, input_logscale: bool, prefix: Optional[str] = None, drop_cols: bool = False, unidirectional_stats: list = ['min', 'max'], fast: bool = False) -> pandas.core.frame.DataFrame
+
+   Paired stats, row-wise.
+
+   Parameters:
+      * **df1** (*pd.DataFrame*) -- input data.
+
+      * **cols** (*list*) -- columns.
+
+      * **input_logscale** (*bool*) -- if the input data is log-
+        scaled.
+
+      * **prefix** (*str**, **optional*) -- prefix of the output
+        column/s. Defaults to None.
+
+      * **drop_cols** (*bool**, **optional*) -- drop these columns.
+        Defaults to False.
+
+      * **unidirectional_stats** (*list**, **optional*) -- column-wise
+        status. Defaults to ['min','max'].
+
+      * **fast** (*bool**, **optional*) -- parallel processing.
+        Defaults to False.
+
+   Returns:
+      output dataframe.
+
+   Return type:
+      pd.DataFrame
+
+roux.stat.paired.get_stats_paired_agg(x: numpy.array, y: numpy.array, ignore: bool = False, verb: bool = True) -> pandas.core.series.Series
+
+   Paired stats aggregated, for example, to classify 2D distributions.
+
+   Parameters:
+      * **x** (*np.array*) -- x vector.
+
+      * **y** (*np.array*) -- y vector.
+
+      * **ignore** (*bool**, **optional*) -- suppress warnings.
+        Defaults to False.
+
+      * **verb** (*bool**, **optional*) -- verbose. Defaults to True.
+
+   Returns:
+      output.
+
+   Return type:
+      pd.Series
 
 
 roux.stat.set module
@@ -1109,51 +1473,137 @@ roux.stat.set.test_set_enrichment(tests_set2elements, test2_set2elements, backgr
 roux.stat.solve module
 ======================
 
-roux.stat.solve.get_intersection_locations(y1, y2, test=False, x=None)
+roux.stat.solve.get_intersection_locations(y1: numpy.array, y2: numpy.array, test: bool = False, x: Optional[numpy.array] = None) -> list
 
-   get x co-ords of the intersections x[idx]
+   Get co-ordinates of the intersection (x[idx]).
+
+   Parameters:
+      * **y1** (*np.array*) -- vector.
+
+      * **y2** (*np.array*) -- vector.
+
+      * **test** (*bool**, **optional*) -- test mode. Defaults to
+        False.
+
+      * **x** (*np.array**, **optional*) -- vector. Defaults to None.
+
+   Returns:
+      output.
+
+   Return type:
+      list
 
 
 roux.stat.transform module
 ==========================
 
-roux.stat.transform.anti_plog(x, p, base)
+roux.stat.transform.anti_plog(x, p: float, base: int)
 
-roux.stat.transform.get_bins(ds, bins, value='mid', ignore=False)
-
-roux.stat.transform.get_qbins(ds, bins, value='mid', error='raise')
-
-roux.stat.transform.glog(x, l=2)
-
-   Generalised logarithm
+   Anti-psudo-log.
 
    Parameters:
-      * **x** -- number
+      * **x** (*float**|**np.array*) -- input.
 
-      * **p** -- number added befor logarithm
+      * **p** (*float*) -- pseudo-count.
+
+      * **base** (*int*) -- base of the log.
+
+   Returns:
+      output.
+
+roux.stat.transform.glog(x: float, l=2)
+
+   Generalised logarithm.
+
+   Parameters:
+      * **x** (*float*) -- input.
+
+      * **l** (*int**, **optional*) -- psudo-count. Defaults to 2.
+
+   Returns:
+      output.
+
+   Return type:
+      float
 
 roux.stat.transform.log_pval(x)
 
-roux.stat.transform.plog(x, p, base)
+   Transform p-values to Log10.
 
-   psudo-log
+   Paramters:
+      x: input.
+
+   Returns:
+      output.
+
+roux.stat.transform.plog(x, p: float, base: int)
+
+   Psudo-log.
 
    Parameters:
-      * **x** -- number
+      * **x** (*float**|**np.array*) -- input.
 
-      * **p** -- number added befor logarithm
+      * **p** (*float*) -- pseudo-count.
 
-roux.stat.transform.rescale(a, range1=None, range2=[0, 1])
+      * **base** (*int*) -- base of the log.
 
-roux.stat.transform.rescale_divergent(df1, col)
+   Returns:
+      output.
+
+roux.stat.transform.rescale(a: numpy.array, range1: Optional[tuple] = None, range2: tuple = [0, 1]) -> numpy.array
+
+   Rescale within a new range.
+
+   Parameters:
+      * **a** (*np.array*) -- input vector.
+
+      * **range1** (*tuple**, **optional*) -- existing range. Defaults
+        to None.
+
+      * **range2** (*tuple**, **optional*) -- new range. Defaults to
+        [0,1].
+
+   Returns:
+      output.
+
+   Return type:
+      np.array
+
+roux.stat.transform.rescale_divergent(df1: pandas.core.frame.DataFrame, col: str) -> pandas.core.frame.DataFrame
+
+   Rescale divergently i.e. two-sided.
+
+   Parameters:
+      * **df1** (*pd.DataFrame*) -- _description_
+
+      * **col** (*str*) -- column.
+
+   Returns:
+      column.
+
+   Return type:
+      pd.DataFrame
+
+   -[ Notes ]-
+
+   Under development.
 
 
 roux.stat.variance module
 =========================
 
-roux.stat.variance.confidence_interval_95(x)
+roux.stat.variance.confidence_interval_95(x: numpy.array) -> float
 
-roux.stat.variance.get_ci(rs, ci_type, outstr=False)
+   95% confidence interval.
+
+   Parameters:
+      **x** (*np.array*) -- input vector.
+
+   Returns:
+      output.
+
+   Return type:
+      float
 
 
 Module contents

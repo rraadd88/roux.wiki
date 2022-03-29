@@ -1888,6 +1888,26 @@ roux.lib.io.to_excel(sheetname2df, outp, append=False, **kws)
    Keyword parameters:
       kws: parameters provided to the excel writer.
 
+roux.lib.io.to_excel_commented(p: str, d1: dict, outp: Optional[str] = None, author: str = 'Author')
+
+   Add comments to the columns of excel file and save.
+
+   Parameters:
+      * **p** (*str*) -- input path of excel file.
+
+      * **d1** (*dict*) -- map between column names and comment e.g.
+        description of the column.
+
+      * **outp** (*str*) -- output path of excel file. Defaults to
+        None.
+
+      * **author** (*str*) -- author of the comments. Defaults to
+        'Author'.
+
+   TODOs:
+      1. Increase the limit on comments can be added to number of
+         columns. Currently it is 26 i.e. upto Z1.
+
 roux.lib.io.to_manytables(df, p, colgroupby, fmt='', ignore=False, **kws_get_chunks)
 
    Save table.

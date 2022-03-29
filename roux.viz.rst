@@ -84,8 +84,6 @@ roux.viz.annot.pval2stars(pval, alternative)
 roux.viz.arrange module
 =======================
 
-roux.viz.arrange.tile(ps, layout, outp, hspace=0, vspace=0)
-
 
 roux.viz.ax_ module
 ===================
@@ -388,6 +386,8 @@ roux.viz.io.to_gif(ps, outp, duration=200, loop=0, optimize=True)
    Ref: 1. https://pillow.readthedocs.io/en/stable/handbook/image-
    file-formats.html#gif 2.
    https://stackoverflow.com/a/57751793/3521099
+
+roux.viz.io.to_montage(ps, layout, hspace=0, vspace=0, test=False, **kws_outp)
 
 
 roux.viz.line module
