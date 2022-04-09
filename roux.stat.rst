@@ -140,7 +140,7 @@ roux.stat.cluster.check_clusters(df: pandas.core.frame.DataFrame)
    Parameters:
       **df** (*DataFrame*) -- dataframe.
 
-roux.stat.cluster.cluster_1d(ds: pandas.core.series.Series, n_clusters: int, clf_type='gmm', random_state=88, test=False, returns=['df', 'coff', 'ax', 'model'], ax=None, bins=50, **kws_clf) -> dict
+roux.stat.cluster.cluster_1d(ds: pandas.core.series.Series, n_clusters: int, clf_type='gmm', random_state=88, test=False, returns=['coff'], **kws_clf) -> dict
 
    Cluster 1D data.
 
@@ -162,9 +162,6 @@ roux.stat.cluster.cluster_1d(ds: pandas.core.series.Series, n_clusters: int, clf
 
       * **ax** (*axes**, **optional*) -- axes object. Defaults to
         None.
-
-      * **bins** (*int**, **optional*) -- number of bins. Defaults to
-        50.
 
    Raises:
       **ValueError** -- clf_type
@@ -192,7 +189,6 @@ roux.stat.cluster.get_clusters(X: numpy.array, n_clusters: int, random_state=88,
 
       * **test** (*bool**, **optional*) -- test. Defaults to False.
 
-   Returns:
    Return type:
       dict
 
@@ -216,6 +212,16 @@ roux.stat.cluster.get_clusters_optimum(X: numpy.array, n_clusters=range(2, 11), 
 
    Return type:
       dict
+
+roux.stat.cluster.get_gmm_intersection(x, two_pdfs, means, weights, test=False)
+
+roux.stat.cluster.get_gmm_params(g, x, n_clusters=2, test=False)
+
+   Intersection point of the two peak Gaussian mixture Models (GMMs).
+
+   Parameters:
+      **out** (*str*) -- *coff* only or *params* for all the
+      parameters.
 
 roux.stat.cluster.get_n_clusters_optimum(df5: pandas.core.frame.DataFrame, test=False) -> int
 
@@ -295,25 +301,6 @@ roux.stat.corr.check_collinearity(df3: pandas.core.frame.DataFrame, threshold: f
    TODOs:
       1. Calculate variance inflation factor (VIF).
 
-roux.stat.corr.corr_between(df1: pandas.core.frame.DataFrame, df2: pandas.core.frame.DataFrame, method: str) -> pandas.core.frame.DataFrame
-
-   Correlate between dataframes.
-
-   Parameters:
-      * **df1** (*DataFrame*) -- pd.DataFrame #1. Its columns are
-        mapped to the columns of the output matrix.
-
-      * **df2** (*DataFrame*) -- pd.DataFrame #2. Its columns are
-        mapped to the rows of the output matrix.
-
-      * **method** (*methodname*) -- method name
-
-   Returns:
-      correlation matrix.
-
-   Return type:
-      DataFrame
-
 roux.stat.corr.corr_to_str(method: str, r: float, p: float, fmt='<', n=True, ci=None, ci_type=None, magnitide=True) -> str
 
    Correlation to string
@@ -344,87 +331,6 @@ roux.stat.corr.corr_to_str(method: str, r: float, p: float, fmt='<', n=True, ci=
 
    Return type:
       str
-
-roux.stat.corr.corr_within(df: pandas.core.frame.DataFrame, method='spearman') -> pandas.core.frame.DataFrame
-
-   Correlation within a dataframe.
-
-   Parameters:
-      * **df** (*DataFrame*) -- input dataframe.
-
-      * **method** (*str**, **optional*) -- method name. Defaults to
-        'spearman'.
-
-   Returns:
-      output dataframe.
-
-   Return type:
-      DataFrame
-
-roux.stat.corr.corrdf(df1: pandas.core.frame.DataFrame, colindex: str, colsample: str, colvalue: str, colgroupby=None, min_samples=1, fast=False, drop_diagonal=True, drop_duplicates=True, **kws) -> pandas.core.frame.DataFrame
-
-   Correlate within a dataframe.
-
-   Parameters:
-      * **df1** (*DataFrame*) -- input dataframe.
-
-      * **colindex** (*str*) -- index column.
-
-      * **colsample** (*str*) -- column with samples.
-
-      * **colvalue** (*str*) -- column with the values.
-
-      * **colgroupby** (*str**, **optional*) -- column with the
-        groups. Defaults to None.
-
-      * **min_samples** (*int**, **optional*) -- minimum allowed
-        sample size. Defaults to 1.
-
-      * **fast** (*bool**, **optional*) -- use parallel processing.
-        Defaults to False.
-
-      * **drop_diagonal** (*bool**, **optional*) -- drop values at the
-        diagonal of the output. Defaults to True.
-
-      * **drop_duplicates** (*bool**, **optional*) -- drop duplicate
-        values. Defaults to True.
-
-   Keyword Arguments:
-      **kws** -- parameters provided to *corr_within* function.
-
-   Returns:
-      output dataframe.
-
-   Return type:
-      DataFrame
-
-roux.stat.corr.corrdfs(df1: pandas.core.frame.DataFrame, df2: pandas.core.frame.DataFrame, colindex: str, colsample: str, colvalue: str, colgroupby=None, min_samples=1, **kws)
-
-   Correlate between dataframes.
-
-   Parameters:
-      * **df1** (*DataFrame*) -- input dataframe.
-
-      * **colindex** (*str*) -- index column.
-
-      * **colsample** (*str*) -- column with samples.
-
-      * **colvalue** (*str*) -- column with the values.
-
-      * **colgroupby** (*str**, **optional*) -- column with the
-        groups. Defaults to None.
-
-      * **min_samples** (*int**, **optional*) -- minimum allowed
-        sample size. Defaults to 1.
-
-   Keyword Arguments:
-      **kws** -- parameters provided to *corr_between* function.
-
-   Returns:
-      output dataframe.
-
-   Return type:
-      DataFrame
 
 roux.stat.corr.get_corr(x: numpy.array, y: numpy.array, method='spearman', bootstrapped=False, ci_type='max', magnitide=True, outstr=False, **kws)
 

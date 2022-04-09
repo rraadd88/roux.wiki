@@ -1910,24 +1910,33 @@ roux.lib.io.to_excel_commented(p: str, d1: dict, outp: Optional[str] = None, aut
 
 roux.lib.io.to_manytables(df, p, colgroupby, fmt='', ignore=False, **kws_get_chunks)
 
-   Save table.
+   Save many table.
 
-      Parameters:
-         df (DataFrame): the input dataframe. p (str): output path.
-         colgroupby (str|list): columns to groupby with to save the
-         subsets of the data as separate files. fmt (str): if '='
-         column names in the folder name e.g. col1=True. ignore
-         (bool): ignore the warnings (default:False).
+   Parameters:
+      * **df** (*DataFrame*) -- the input dataframe.
 
-      Keyword parameters:
-         kws_get_chunks (dict): parameters provided to the
-         *get_chunks* function.
+      * **p** (*str*) -- output path.
 
-      Returns:
-         p (str): path of the output.
+      * **colgroupby** (*str**|**list*) -- columns to groupby with to
+        save the subsets of the data as separate files.
 
-      TODOs:
-         1. Change in default parameter: *fmt='='*.
+      * **fmt** (*str*) -- if '=' column names in the folder name e.g.
+        col1=True.
+
+      * **ignore** (*bool*) -- ignore the warnings (default:False).
+
+   Keyword parameters:
+      kws_get_chunks (dict): parameters provided to the *get_chunks*
+      function.
+
+   Returns:
+      path of the output.
+
+   Return type:
+      p (str)
+
+   TODOs:
+      1. Change in default parameter: *fmt='='*.
 
 roux.lib.io.to_outp(ps, outd=None, outp=None, suffix='')
 
@@ -2140,7 +2149,7 @@ roux.lib.seq.to_genomeocoords(genomecoord: str) -> tuple
    Return type:
       tuple
 
-roux.lib.seq.to_seq(s: str, prt=False) -> <module 'Bio.Seq' from '/home/rohan/anaconda3/lib/python3.8/site-packages/Bio/Seq.py'>
+roux.lib.seq.to_seq(s: str, prt=False) -> <module 'Bio.Seq' from '/home/rohan/anaconda3/envs/test/lib/python3.7/site-packages/Bio/Seq.py'>
 
    String to Seq object.
 

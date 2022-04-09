@@ -124,10 +124,6 @@ Subpackages
   * Module contents
 
 
-Submodules
-==========
-
-
 roux.global_imports module
 ==========================
 
@@ -136,11 +132,3 @@ End-point. -> global_imports
 class roux.global_imports.LoggingContext(logger, level=None, handler=None, close=True)
 
    Bases: "object"
-
-
-roux.run module
-===============
-
-
-Module contents
-===============
