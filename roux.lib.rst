@@ -209,6 +209,25 @@ roux.lib.df.check_nunique(df, subset=None, perc=False)
    Return type:
       ds (Series)
 
+roux.lib.df.classify_mappings(df1: pandas.core.frame.DataFrame, col1: str, col2: str, clean: bool = False) -> pandas.core.frame.DataFrame
+
+   Classify mappings between items in two columns.
+
+   Parameters:
+      * **df1** (*DataFrame*) -- input dataframe.
+
+      * **col1** (*str*) -- column #1.
+
+      * **col2** (*str*) -- column #2.
+
+      * **clean** (*str*) -- drop columns with the counts.
+
+   Returns:
+      output.
+
+   Return type:
+      (pd.DataFrame)
+
 roux.lib.df.clean(df, cols=[], drop_constants=False, drop_unnamed=True, verb=True)
 
    Deletes potentially temporary columns.
@@ -464,7 +483,7 @@ roux.lib.df.flatten_columns(df, **kws)
       **kws** (*dict*) -- parameters provided to *coltuples2str*
       function.
 
-roux.lib.df.get_alt_id(s1='A--B', s2='A')
+roux.lib.df.get_alt_id(s1='A--B', s2='A', sep='--')
 
    Get alternate/partner id from a paired id.
 
@@ -708,7 +727,7 @@ class roux.lib.df.log(pandas_obj)
 
    unstack(**kws)
 
-roux.lib.df.log_apply(df, fun, validate_equal_length=False, validate_equal_width=False, validate_equal_shape=False, *args, **kwargs)
+roux.lib.df.log_apply(df, fun, validate_equal_length=False, validate_equal_width=False, validate_equal_shape=False, validate_no_decrease_length=False, validate_no_decrease_width=False, validate_no_increase_length=False, validate_no_increase_width=False, *args, **kwargs)
 
    Report (log) the changes in the shapes of the dataframe before and
    after an operation/s.
@@ -1100,6 +1119,8 @@ roux.lib.dfs module
 
 For processing multiple pandas DataFrames/Series
 
+roux.lib.dfs.compare_rows(df1, df2, test=False, **kws)
+
 roux.lib.dfs.filter_dfs(dfs, cols, how='inner')
 
    Filter dataframes based items in the common columns.
@@ -1203,6 +1224,8 @@ roux.lib.dict.flip_dict(d)
       d (dict)
 
 roux.lib.dict.head_dict(d, lines=5)
+
+roux.lib.dict.is_dict(p)
 
 roux.lib.dict.merge_dict_values(l, test=False)
 
@@ -1520,7 +1543,7 @@ roux.lib.io module
 
 io_df -> io_dfs -> io_files
 
-roux.lib.io.apply_on_paths(ps, func, replaces_outp=None, replaces_index=None, drop_index=True, colindex='path', filter_rows=None, fast=False, progress_bar=True, params={}, dbug=False, test1=False, kws_read_table={}, **kws)
+roux.lib.io.apply_on_paths(ps, func, replaces_outp=None, replaces_index=None, drop_index=True, colindex='path', filter_rows=None, fast=False, progress_bar=True, params={}, dbug=False, test1=False, verbose=True, kws_read_table={}, **kws)
 
    Apply a function on list of files.
 
@@ -2149,7 +2172,7 @@ roux.lib.seq.to_genomeocoords(genomecoord: str) -> tuple
    Return type:
       tuple
 
-roux.lib.seq.to_seq(s: str, prt=False) -> <module 'Bio.Seq' from '/home/rohan/anaconda3/envs/test/lib/python3.7/site-packages/Bio/Seq.py'>
+roux.lib.seq.to_seq(s: str, prt=False) -> <module 'Bio.Seq' from '/home/rohan/anaconda3/lib/python3.8/site-packages/Bio/Seq.py'>
 
    String to Seq object.
 
@@ -2306,6 +2329,8 @@ roux.lib.set.intersections(dn2list, jaccard=False, count=True, fast=False, test=
       2. faster processing by filling up the symetric half of the
          adjacency matrix.
 
+roux.lib.set.jaccard_index(l1, l2)
+
 roux.lib.set.list2intersection(l)
 
    Intersections of lists.
@@ -2397,6 +2422,32 @@ roux.lib.set.range_overlap(l1, l2)
 
    Returns:
       overlapped range.
+
+   Return type:
+      l (list)
+
+roux.lib.set.read_lines(p)
+
+   Read the lines in the file.
+
+   Parameters:
+      **p** (*str*) -- path.
+
+   Returns:
+      list.
+
+   Return type:
+      l (list)
+
+roux.lib.set.read_list(p)
+
+   Read the lines in the file.
+
+   Parameters:
+      **p** (*str*) -- path.
+
+   Returns:
+      list.
 
    Return type:
       l (list)
@@ -3147,6 +3198,21 @@ roux.lib.sys.ps2time(ps: list, **kws_p2time)
    Return type:
       ds (Series)
 
+roux.lib.sys.remove_extension(p: str, exts: tuple)
+
+   Filename without the extension.
+
+   Parameters:
+      * **p** (*str*) -- path.
+
+      * **exts** (*tuple*) -- extensions.
+
+   Returns:
+      output.
+
+   Return type:
+      s (str)
+
 roux.lib.sys.runbash(s1, env, test=False, **kws)
 
    Run a bash command.
@@ -3257,19 +3323,6 @@ roux.lib.text.read(p)
 
    Return type:
       s (str)
-
-roux.lib.text.read_lines(p)
-
-   Read the lines in the file.
-
-   Parameters:
-      **p** (*str*) -- path.
-
-   Returns:
-      list.
-
-   Return type:
-      l (list)
 
 
 Module contents
@@ -3435,6 +3488,25 @@ class roux.lib.rd(pandas_obj)
 
       Return type:
          ds (Series)
+
+   classify_mappings(col1: str, col2: str, clean: bool = False) -> pandas.core.frame.DataFrame
+
+      Classify mappings between items in two columns.
+
+      Parameters:
+         * **df1** (*DataFrame*) -- input dataframe.
+
+         * **col1** (*str*) -- column #1.
+
+         * **col2** (*str*) -- column #2.
+
+         * **clean** (*str*) -- drop columns with the counts.
+
+      Returns:
+         output.
+
+      Return type:
+         (pd.DataFrame)
 
    clean(cols=[], drop_constants=False, drop_unnamed=True, verb=True)
 

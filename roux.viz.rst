@@ -27,7 +27,7 @@ roux.viz.annot.annot_confusion_matrix(df_: pandas.core.frame.DataFrame, ax: Opti
    Return type:
       plt.Axes
 
-roux.viz.annot.annot_side(ax: matplotlib.axes._axes.Axes, df1: pandas.core.frame.DataFrame, colx: str, coly: str, cols: str, loc: str = 'right', invert_xaxis: bool = False, offx3: float = 0.15, offymin: float = 0.1, offymax: float = 0.9, break_pt: int = 25, length_axhline: float = 3, zorder: int = 1, color: str = 'gray', kws_line: dict = {}, **kws_text) -> matplotlib.axes._axes.Axes
+roux.viz.annot.annot_side(ax: matplotlib.axes._axes.Axes, df1: pandas.core.frame.DataFrame, colx: str, coly: str, cols: Optional[str] = None, hue: Optional[str] = None, loc: str = 'right', scatter=False, lines=True, text=True, invert_xaxis: bool = False, offx3: float = 0.15, offymin: float = 0.1, offymax: float = 0.9, break_pt: int = 25, length_axhline: float = 3, va: str = 'bottom', zorder: int = 1, color: str = 'gray', kws_line: dict = {}, kws_scatter: dict = {'alpha': 0.75, 'marker': '|', 's': 100, 'zorder': 2}, **kws_text) -> matplotlib.axes._axes.Axes
 
    Annot elements of the plots on the of the side plot.
 
@@ -39,6 +39,8 @@ roux.viz.annot.annot_side(ax: matplotlib.axes._axes.Axes, df1: pandas.core.frame
       * **coly** (*str*) -- column with y values.
 
       * **cols** (*str*) -- column with labels.
+
+      * **hue** (*str*) -- column with colors of the labels.
 
       * **ax** (*plt.Axes**, **optional*) -- *plt.Axes* object.
         Defaults to None.
@@ -148,7 +150,7 @@ roux.viz.annot.get_logo_ax(ax: matplotlib.axes._axes.Axes, size: float = 0.5, bb
    Return type:
       plt.Axes
 
-roux.viz.annot.set_label(x: float, y: float, s: str, ax: matplotlib.axes._axes.Axes, ha: str = 'left', va: str = 'top', title: bool = False, **kws) -> matplotlib.axes._axes.Axes
+roux.viz.annot.set_label(s: str, ax: matplotlib.axes._axes.Axes, x: float = 0, y: float = 0, ha: str = 'left', va: str = 'top', loc=None, off_loc=0.01, title: bool = False, **kws) -> matplotlib.axes._axes.Axes
 
    Set label on a plot.
 
@@ -166,6 +168,13 @@ roux.viz.annot.set_label(x: float, y: float, s: str, ax: matplotlib.axes._axes.A
 
       * **va** (*str**, **optional*) -- vertical alignment. Defaults
         to 'top'.
+
+      * **loc** (*int**, **optional*) -- location of the label.
+        1:'upper right', 2:'upper left', 3:'lower left':3, 4:'lower
+        right'
+
+      * **offs_loc** (*tuple**,**optional*) -- x and y location
+        offsets.
 
       * **title** (*bool**, **optional*) -- set as title. Defaults to
         False.
@@ -301,6 +310,8 @@ roux.viz.ax_.color_ticklabels(ax: matplotlib.axes._axes.Axes, ticklabel2color: d
    Return type:
       plt.Axes
 
+roux.viz.ax_.drop_duplicate_legend(ax, **kws)
+
 roux.viz.ax_.format_ticklabels(ax: matplotlib.axes._axes.Axes, axes: tuple = ['x', 'y'], n: Optional[int] = None, fmt: Optional[str] = None, font: str = 'DejaVu Sans Mono') -> matplotlib.axes._axes.Axes
 
    format_ticklabels _summary_
@@ -408,6 +419,8 @@ roux.viz.ax_.get_ticklabel2position(ax: matplotlib.axes._axes.Axes, axis: str) -
 
    Return type:
       plt.Axes
+
+roux.viz.ax_.rename_labels(ax, d1)
 
 roux.viz.ax_.rename_legends(ax: matplotlib.axes._axes.Axes, replaces: dict, **kws_legend) -> matplotlib.axes._axes.Axes
 
@@ -1023,7 +1036,7 @@ roux.viz.colors.mix_colors(d: dict) -> str
    Mix colors.
 
    Parameters:
-      **d** (*dict*) -- colors.
+      **d** (*dict*) -- colors to alpha map.
 
    Returns:
       hex color.
@@ -1068,7 +1081,7 @@ roux.viz.diff module
 roux.viz.dist module
 ====================
 
-roux.viz.dist.hist_annot(dplot: pandas.core.frame.DataFrame, colx: str, colssubsets: list = [], bins: int = 100, subset_unclassified: bool = True, cmap: str = 'hsv', ylimoff: float = 1.2, ywithinoff: float = 1.2, annotaslegend: bool = True, annotn: bool = True, params_scatter: dict = {'alpha': 0.1, 'marker': '|', 'zorder': 2}, xlim: Optional[tuple] = None, ax: Optional[matplotlib.axes._axes.Axes] = None, **kws) -> matplotlib.axes._axes.Axes
+roux.viz.dist.hist_annot(dplot: pandas.core.frame.DataFrame, colx: str, colssubsets: list = [], bins: int = 100, subset_unclassified: bool = True, cmap: str = 'hsv', ymin=None, ymax=None, ylimoff: float = 1, ywithinoff: float = 1.2, annotaslegend: bool = True, annotn: bool = True, params_scatter: dict = {'alpha': 0.1, 'marker': '|', 'zorder': 2}, xlim: Optional[tuple] = None, ax: Optional[matplotlib.axes._axes.Axes] = None, **kws) -> matplotlib.axes._axes.Axes
 
    Annoted histogram.
 
@@ -1119,7 +1132,10 @@ roux.viz.dist.hist_annot(dplot: pandas.core.frame.DataFrame, colx: str, colssubs
    Return type:
       plt.Axes
 
-roux.viz.dist.plot_dists(df1: pandas.core.frame.DataFrame, x: str, y: str, colindex: str, hue: Optional[str] = None, order: Optional[list] = None, hue_order: Optional[list] = None, kind: str = 'box', show_p: bool = True, show_n: bool = True, show_n_prefix: str = '', offx_n: float = 0, xlim: Optional[tuple] = None, offx_pval: float = 0.05, offy_pval: Optional[float] = None, saturate_color_alpha: float = 1.5, ax: Optional[matplotlib.axes._axes.Axes] = None, kws_stats: dict = {}, **kws) -> matplotlib.axes._axes.Axes
+   TODOs:
+      For scatter, use *annot_side* with *loc='top'*.
+
+roux.viz.dist.plot_dists(df1: pandas.core.frame.DataFrame, x: str, y: str, colindex: str, hue: Optional[str] = None, order: Optional[list] = None, hue_order: Optional[list] = None, kind: str = 'box', show_p: bool = True, show_n: bool = True, show_n_prefix: str = '', alternative: str = 'two-sided', offx_n: float = 0, xlim: Optional[tuple] = None, offx_pval: float = 0.05, offy_pval: Optional[float] = None, saturate_color_alpha: float = 1.5, ax: Optional[matplotlib.axes._axes.Axes] = None, test: bool = False, kws_stats: dict = {}, **kws) -> matplotlib.axes._axes.Axes
 
    Plot distributions.
 
@@ -1171,6 +1187,9 @@ roux.viz.dist.plot_dists(df1: pandas.core.frame.DataFrame, x: str, y: str, colin
       * **ax** (*plt.Axes**, **optional*) -- *plt.Axes* object.
         Defaults to None.
 
+      * **test** (*bool**, **optional*) -- test mode. Defaults to
+        False.
+
       * **kws_stats** (*dict**, **optional*) -- parameters provided to
         the stat function. Defaults to {}.
 
@@ -1189,7 +1208,7 @@ roux.viz.dist.plot_dists(df1: pandas.core.frame.DataFrame, x: str, y: str, colin
       2. Change alpha of the boxplot rather than changing saturation
          of the swarmplot.
 
-roux.viz.dist.plot_gmm(x: pandas.core.series.Series, coff: Optional[float] = None, mix_pdf: Optional[object] = None, two_pdfs: Optional[tuple] = None, weights: Optional[tuple] = None, n_clusters: int = 2, bins: int = 20, test: bool = False, ax: Optional[matplotlib.axes._axes.Axes] = None, **kws) -> matplotlib.axes._axes.Axes
+roux.viz.dist.plot_gmm(x: pandas.core.series.Series, coff: Optional[float] = None, mix_pdf: Optional[object] = None, two_pdfs: Optional[tuple] = None, weights: Optional[tuple] = None, n_clusters: int = 2, bins: int = 20, show_cutoff: bool = True, show_cutoff_line: bool = True, colors: list = ['gray', 'gray', 'lightgray'], out_coff: bool = False, hist: bool = True, test: bool = False, ax: Optional[matplotlib.axes._axes.Axes] = None, kws_axvline={'color': 'k'}, **kws) -> matplotlib.axes._axes.Axes
 
    Plot Gaussian mixture Models (GMMs).
 
@@ -1213,6 +1232,18 @@ roux.viz.dist.plot_gmm(x: pandas.core.series.Series, coff: Optional[float] = Non
 
       * **bins** (*int**, **optional*) -- bins. Defaults to 50.
 
+      * **colors** (*list**, **optional*) -- colors of the invividual
+        distributions and of the mixed one. Defaults to
+        ['gray','gray','lightgray'].
+
+      * **'gray'** --
+
+      * **out_coff** (*bool**,**False*) -- return the cutoff. Defaults
+        to False.
+
+      * **hist** (*bool**, **optional*) -- show histogram. Defaults to
+        True.
+
       * **test** (*bool**, **optional*) -- test mode. Defaults to
         False.
 
@@ -1220,7 +1251,10 @@ roux.viz.dist.plot_gmm(x: pandas.core.series.Series, coff: Optional[float] = Non
         Defaults to None.
 
    Keyword Arguments:
-      **kws** -- parameters provided to the *hist* function.
+      * **kws** -- parameters provided to the *hist* function.
+
+      * **kws_axvline** -- parameters provided to the *axvline*
+        function.
 
    Returns:
       *plt.Axes* object.
@@ -1356,7 +1390,7 @@ roux.viz.io.log_code()
 
    Log the code.
 
-roux.viz.io.read_plot(p: str, safe: bool = False, **kws) -> matplotlib.axes._axes.Axes
+roux.viz.io.read_plot(p: str, safe: bool = False, test: bool = False, **kws) -> matplotlib.axes._axes.Axes
 
    Generate the plot from data, parameters and a script.
 
@@ -1367,13 +1401,16 @@ roux.viz.io.read_plot(p: str, safe: bool = False, **kws) -> matplotlib.axes._axe
       * **safe** (*bool**, **optional*) -- read as an image. Defaults
         to False.
 
+      * **test** (*bool**, **optional*) -- test mode. Defaults to
+        False.
+
    Returns:
       *plt.Axes* object.
 
    Return type:
       plt.Axes
 
-roux.viz.io.savefig(plotp: str, tight_layout: bool = True, bbox_inches: Optional[list] = None, fmts: list = ['png'], savepdf: bool = False, normalise_path: bool = True, replaces_plotp: Optional[dict] = None, dpi: int = 500, force: bool = True, kws_replace_many: dict = {}, **kws) -> str
+roux.viz.io.savefig(plotp: str, tight_layout: bool = True, bbox_inches: Optional[list] = None, fmts: list = ['png'], savepdf: bool = False, normalise_path: bool = True, replaces_plotp: Optional[dict] = None, dpi: int = 500, force: bool = True, kws_replace_many: dict = {}, kws_savefig: dict = {}, **kws) -> str
 
    Wrapper around *plt.savefig*.
 
@@ -1402,6 +1439,15 @@ roux.viz.io.savefig(plotp: str, tight_layout: bool = True, bbox_inches: Optional
 
       * **kws_replace_many** (*dict**, **optional*) -- parameters
         provided to the *replace_many* function. Defaults to {}.
+
+   Keyword Arguments:
+      * **kws** -- parameters provided to *to_plotp* function.
+
+      * **kws_savefig** -- parameters provided to *to_savefig*
+        function.
+
+      * **kws_replace_many** -- parameters provided to *replace_many*
+        function.
 
    Returns:
       output path.
@@ -1533,7 +1579,7 @@ roux.viz.io.to_montage(ps: list, layout: list, hspace: float = 0, vspace: float 
    Return type:
       str
 
-roux.viz.io.to_plot(plotp: str, df1: Optional[pandas.core.frame.DataFrame] = None, kws_plot: dict = {}, logp: str = 'log_notebook.log', sep: str = '# plot', validate: bool = False, show_path: bool = False, show_path_offy: float = 0, force: bool = True, test: bool = False, **kws) -> str
+roux.viz.io.to_plot(plotp: str, df1: Optional[pandas.core.frame.DataFrame] = None, kws_plot: dict = {}, logp: str = 'log_notebook.log', sep: str = '# plot', validate: bool = False, show_path: bool = False, show_path_offy: float = 0, force: bool = True, test: bool = False, quiet: bool = True, **kws) -> str
 
    Save a plot.
 
@@ -1566,6 +1612,9 @@ roux.viz.io.to_plot(plotp: str, df1: Optional[pandas.core.frame.DataFrame] = Non
         to True.
 
       * **test** (*bool**, **optional*) -- test mode. Defaults to
+        False.
+
+      * **quiet** (*bool**, **optional*) -- quiet mode. Defaults to
         False.
 
    Returns:
@@ -1801,37 +1850,6 @@ roux.viz.line.plot_range(df00: pandas.core.frame.DataFrame, colvalue: str, colin
 roux.viz.scatter module
 =======================
 
-roux.viz.scatter.annot_stats(dplot: pandas.core.frame.DataFrame, colx: str, coly: str, colz: str, stat_method: list = [], bootstrapped: bool = False, params_set_label: dict = {}, ax: Optional[matplotlib.axes._axes.Axes] = None) -> matplotlib.axes._axes.Axes
-
-   Annotate stats on a scatter plot.
-
-   Parameters:
-      * **dplot** (*pd.DataFrame*) -- input dataframe.
-
-      * **colx** (*str*) -- x column.
-
-      * **coly** (*str*) -- y column.
-
-      * **colz** (*str*) -- z column.
-
-      * **stat_method** (*list**, **optional*) -- names of stat
-        methods to apply. Defaults to [].
-
-      * **bootstrapped** (*bool**, **optional*) -- to bootstrap the
-        data or not. Defaults to False.
-
-      * **params_set_label** (*dict**, **optional*) -- parameters
-        provided to the *set_label* function. Defaults to {}.
-
-      * **ax** (*plt.Axes**, **optional*) -- *plt.Axes* object.
-        Defaults to None.
-
-   Returns:
-      *plt.Axes* object.
-
-   Return type:
-      plt.Axes
-
 roux.viz.scatter.plot_qq(x: pandas.core.series.Series) -> matplotlib.axes._axes.Axes
 
    plot QQ.
@@ -1845,7 +1863,7 @@ roux.viz.scatter.plot_qq(x: pandas.core.series.Series) -> matplotlib.axes._axes.
    Return type:
       plt.Axes
 
-roux.viz.scatter.plot_scatter(dplot: pandas.core.frame.DataFrame, colx: str, coly: str, colz: Optional[str] = None, kind: str = 'scatter', trendline_method: str = 'poly', stat_method: str = 'spearman', bootstrapped: bool = False, cmap: str = 'Reds', label_colorbar: Optional[str] = None, gridsize: int = 25, bbox_to_anchor: list = [1, 1], loc: str = 'upper left', title: Optional[str] = None, params_plot: dict = {}, params_plot_trendline: dict = {}, params_set_label: dict = {'x': 0, 'y': 1}, ax: Optional[matplotlib.axes._axes.Axes] = None, **kws) -> matplotlib.axes._axes.Axes
+roux.viz.scatter.plot_scatter(dplot: pandas.core.frame.DataFrame, colx: str, coly: str, colz: Optional[str] = None, kind: str = 'scatter', trendline_method: str = 'poly', stat_method: str = 'spearman', bootstrapped: bool = False, cmap: str = 'Reds', label_colorbar: Optional[str] = None, gridsize: int = 25, bbox_to_anchor: list = [1, 1], loc: str = 'upper left', title: Optional[str] = None, params_plot: dict = {}, params_plot_trendline: dict = {}, params_set_label: dict = {}, ax: Optional[matplotlib.axes._axes.Axes] = None, **kws) -> matplotlib.axes._axes.Axes
 
    Plot scatter.
 
@@ -1918,7 +1936,7 @@ roux.viz.scatter.plot_scatter(dplot: pandas.core.frame.DataFrame, colx: str, col
    TODOs:
       1. Access the function as an attribute of roux-data i.e. *rd*.
 
-roux.viz.scatter.plot_trendline(dplot: pandas.core.frame.DataFrame, colx: str, coly: str, params_plot: dict = {'color': 'r', 'linestyle': 'solid', 'lw': 2}, poly: bool = False, lowess: bool = True, params_poly: dict = {'deg': 1}, params_lowess: dict = {'frac': 0.7, 'it': 5}, ax: Optional[matplotlib.axes._axes.Axes] = None, **kws) -> matplotlib.axes._axes.Axes
+roux.viz.scatter.plot_trendline(dplot: pandas.core.frame.DataFrame, colx: str, coly: str, params_plot: dict = {'color': 'r', 'lw': 2}, poly: bool = False, lowess: bool = True, linestyle: str = 'solid', params_poly: dict = {'deg': 1}, params_lowess: dict = {'frac': 0.7, 'it': 5}, ax: Optional[matplotlib.axes._axes.Axes] = None, **kws) -> matplotlib.axes._axes.Axes
 
    Plot a trendline.
 

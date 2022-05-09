@@ -140,7 +140,7 @@ roux.stat.cluster.check_clusters(df: pandas.core.frame.DataFrame)
    Parameters:
       **df** (*DataFrame*) -- dataframe.
 
-roux.stat.cluster.cluster_1d(ds: pandas.core.series.Series, n_clusters: int, clf_type='gmm', random_state=88, test=False, returns=['coff'], **kws_clf) -> dict
+roux.stat.cluster.cluster_1d(ds: pandas.core.series.Series, n_clusters: int, clf_type='gmm', random_state=1, test=False, returns=['coff'], **kws_clf) -> dict
 
    Cluster 1D data.
 
@@ -282,12 +282,12 @@ roux.stat.cluster.plot_silhouette(df: pandas.core.frame.DataFrame, n_clusters_op
 roux.stat.corr module
 =====================
 
-roux.stat.corr.check_collinearity(df3: pandas.core.frame.DataFrame, threshold: float) -> pandas.core.frame.DataFrame
+roux.stat.corr.check_collinearity(df1, threshold=0.7, colvalue='$r_s$', cols_variable=['variable1', 'variable2'], coff_pval=0.05) -> pandas.core.series.Series
 
    Check collinearity.
 
    Parameters:
-      * **df3** (*DataFrame*) -- input dataframe.
+      * **df1** (*DataFrame*) -- input dataframe.
 
       * **threshold** (*float*) -- minimum threshold for the
         colinearity.
@@ -360,7 +360,7 @@ roux.stat.corr.get_corr(x: numpy.array, y: numpy.array, method='spearman', boots
       **kws** -- parameters provided to *get_corr_bootstrapped*
       function.
 
-roux.stat.corr.get_corr_bootstrapped(x: numpy.array, y: numpy.array, method='spearman', ci_type='max', random_state=1) -> tuple
+roux.stat.corr.get_corr_bootstrapped(x: numpy.array, y: numpy.array, method='spearman', ci_type='max', cv: int = 5, random_state=1, verbose=False) -> tuple
 
    Get correlations after bootstraping.
 
@@ -375,6 +375,9 @@ roux.stat.corr.get_corr_bootstrapped(x: numpy.array, y: numpy.array, method='spe
       * **ci_type** (*str**, **optional*) -- confidence interval type.
         Defaults to 'max'.
 
+      * **cv** (*int**, **optional*) -- number of bootstraps. Defaults
+        to 5.
+
       * **random_state** (*int**, **optional*) -- random state.
         Defaults to 1.
 
@@ -383,6 +386,34 @@ roux.stat.corr.get_corr_bootstrapped(x: numpy.array, y: numpy.array, method='spe
 
    Return type:
       tuple
+
+roux.stat.corr.get_corrs(df1, method, cols, cols_with=[], coff_inflation_min=None, test=False, **kws)
+
+   Correlate columns of a dataframes.
+
+   Parameters:
+      * **df1** (*DataFrame*) -- input dataframe.
+
+      * **method** (*str*) -- method of correlation *spearman* or
+        *pearson*.
+
+      * **cols** (*str*) -- columns.
+
+      * **cols_with** (*str*) -- columns to correlate with i.e.
+        variable2.
+
+   Keyword Arguments:
+      **kws** -- parameters provided to *get_corr* function.
+
+   Returns:
+      output dataframe.
+
+   Return type:
+      DataFrame
+
+   TODOs:
+      2. Provide 2D array to *scipy.stats.spearmanr*? 1. Add parallel
+      processing through *fast* parameter.
 
 roux.stat.corr.get_partial_corrs(df: pandas.core.frame.DataFrame, xs: list, ys: list, method='spearman', splits=5) -> pandas.core.frame.DataFrame
 
@@ -531,6 +562,8 @@ roux.stat.diff.binby_pvalue_coffs(df1: pandas.core.frame.DataFrame, coffs=[0.01,
 
    1. To be deprecated in the favor of the functions used for
       enrichment analysis for example.
+
+roux.stat.diff.compare_classes(x, y, method=None)
 
 roux.stat.diff.diff(a: float, b: float, absolute=True) -> float
 
@@ -694,7 +727,7 @@ roux.stat.diff.get_ratio_sorted(a: float, b: float, increase=True) -> float
    Return type:
       float
 
-roux.stat.diff.get_significant_changes(df1: pandas.core.frame.DataFrame, coff_p=0.025, coff_q=0.1, alpha=None, changeby='', value_aggs=['mean', 'median']) -> pandas.core.frame.DataFrame
+roux.stat.diff.get_significant_changes(df1: pandas.core.frame.DataFrame, coff_p=0.025, coff_q=0.1, alpha=None, changeby='mean', value_aggs=['mean', 'median']) -> pandas.core.frame.DataFrame
 
    Get significant changes.
 
@@ -769,6 +802,10 @@ roux.stat.diff.get_stat(df1: pandas.core.frame.DataFrame, colsubset: str, colval
    Return type:
       DataFrame
 
+   TODOs:
+      1. Rename to more specific *get_diff*, also other
+         *get_stat**/*get_pval** functions.
+
 roux.stat.diff.get_stats(df1: pandas.core.frame.DataFrame, colsubset: str, cols_value: list, colindex: str, subsets=None, df2=None, cols_subsets=['subset1', 'subset2'], stats=[<function mean>, <function median>, <function var>, <built-in function len>], axis=0, test=False, **kws) -> pandas.core.frame.DataFrame
 
    Get statistics by iterating over columns wuth values.
@@ -815,7 +852,7 @@ roux.stat.diff.get_stats(df1: pandas.core.frame.DataFrame, colsubset: str, cols_
    TODOs:
       1. No column prefix if *len(cols_value)==1*.
 
-roux.stat.diff.get_stats_groupby(df1: pandas.core.frame.DataFrame, cols: list, coff_p: float, coff_q: float, alpha=None, fast=False, **kws) -> pandas.core.frame.DataFrame
+roux.stat.diff.get_stats_groupby(df1: pandas.core.frame.DataFrame, cols: list, coff_p: float = 0.05, coff_q: float = 0.1, alpha=None, fast=False, **kws) -> pandas.core.frame.DataFrame
 
    Iterate over groups, to get the differences.
 
@@ -1272,14 +1309,16 @@ roux.stat.norm.zscore_robust(a: numpy.array) -> numpy.array
 roux.stat.paired module
 =======================
 
-roux.stat.paired.get_paired_sets_stats(l1: list, l2: list) -> list
+roux.stat.paired.get_paired_sets_stats(l1: list, l2: list, test: bool = False) -> list
 
    Paired stats comparing two sets.
 
    Parameters:
       * **l1** (*list*) -- set #1.
 
-      * **l2** (*list*) -- set #2
+      * **l2** (*list*) -- set #2.
+
+      * **test** (*bool*) -- test mode. Defaults to False.
 
    Returns:
       tuple (overlap, intersection, union, ratio).
@@ -1510,6 +1549,8 @@ roux.stat.variance.confidence_interval_95(x: numpy.array) -> float
 
    Return type:
       float
+
+roux.stat.variance.get_ci(rs, ci_type, outstr=False)
 
 
 Module contents
